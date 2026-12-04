@@ -45,9 +45,15 @@
   /* One pane includes the pointer so the frost is continuous at its base. */
   --tip:.68em;
   content:""; position:absolute; z-index:-1; inset:0 0 0 calc(-1 * var(--tip));
-  background:linear-gradient(115deg, rgb(255 255 255 / 81%), rgb(223 236 233 / 70%));
-  -webkit-backdrop-filter:blur(14px) saturate(.78);
-  backdrop-filter:blur(14px) saturate(.78);
+  background:
+    linear-gradient(95deg, transparent 8%, rgb(255 255 255 / 86%) 25%, transparent 61%) top / 100% 1px no-repeat,
+    linear-gradient(275deg, transparent 2%, rgb(225 255 250 / 71%) 18%, transparent 48%) bottom / 100% 1px no-repeat,
+    linear-gradient(125deg, transparent 15%, rgb(255 255 255 / 17%) 24%, rgb(255 255 255 / 5%) 36%, transparent 43%),
+    radial-gradient(ellipse at 5% -18%, rgb(255 246 220 / 77%), transparent 48%),
+    radial-gradient(ellipse at 104% 115%, rgb(168 239 231 / 53%), transparent 46%),
+    linear-gradient(117deg, rgb(240 250 248 / 66%) 6%, rgb(239 246 246 / 55%) 45%, rgb(224 240 241 / 57%));
+  -webkit-backdrop-filter:blur(8px) saturate(1.45);
+  backdrop-filter:blur(8px) saturate(1.45);
   clip-path:polygon(var(--tip) 0, 100% 0, 100% 100%, var(--tip) 100%,
     var(--tip) calc(50% + .625em), 0 50%, var(--tip) calc(50% - .625em));
 }
