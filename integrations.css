@@ -18,7 +18,12 @@
   background:radial-gradient(ellipse 66% 63% at 50% 52%,
     rgb(255 255 255 / 62%), rgb(255 255 255 / 30%) 55%, transparent 100%);
 }
-#streams .integration-demo > ex-grid[static] { filter:invert(1); mix-blend-mode:multiply; opacity:.23; }
+/* Keep the Existence grid behind all three demos in every background option. */
+#streams .integration-demo > ex-grid[static] {
+  filter:var(--grid-filter, invert(1));
+  mix-blend-mode:var(--grid-blend, multiply);
+  opacity:var(--grid-opacity, .23);
+}
 .light-sections .ai-connections { position:relative; padding:0; }
 .ai-exchange {position:relative;width:88%;margin-inline:auto;aspect-ratio:2/1;}
 .ai-traces {position:absolute;inset:0;width:100%;height:100%;}
@@ -86,13 +91,13 @@
   --card-image:url("assets/card-backgrounds/teal-amber-3.jpg");
 }
 #streams:not([data-background="2"]) .integration-demo {
+  --grid-filter:none;
+  --grid-blend:screen;
+  --grid-opacity:.48;
   background:#102521 var(--card-image) center / cover no-repeat;
 }
 #streams:not([data-background="2"]) .integration-demo::before {
-  background:none;
-}
-#streams:not([data-background="2"]) .integration-demo > ex-grid[static] {
-  opacity:0;
+  background:rgb(5 8 9 / 24%);
 }
 #streams:not([data-background="2"]) :is(.calendar-join, .ai-traces) {
   stroke:rgb(255 255 255 / 66%);
