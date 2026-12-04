@@ -78,7 +78,7 @@
         const button = document.createElement('button');
         button.type = 'button';
         button.textContent = number;
-        button.disabled = number > 2;
+        button.disabled = number > 3;
         const label = 'Layout ' + number + (button.disabled ? ' (reserved)' : '');
         button.setAttribute('aria-label', label);
         button.title = label;
@@ -99,7 +99,8 @@
           if (!button.disabled) button.setAttribute('aria-pressed', String(i + 1 === number));
         });
       }
-      applyOption(new URLSearchParams(location.search).get('how') === '2' ? 2 : 1);
+      const requested = Number(new URLSearchParams(location.search).get('how'));
+      applyOption(choices.some((button, i) => !button.disabled && i + 1 === requested) ? requested : 1);
       document.body.append(chooser);
       new IntersectionObserver(([entry]) => { chooser.hidden = !entry.isIntersecting; },
         {rootMargin:'-24% 0px -24% 0px'}).observe(target);
