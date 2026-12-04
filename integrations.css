@@ -81,24 +81,39 @@
 #streams .calendar-hour[data-source="work"] span { background:#236977; }
 
 /* Option 1 uses the three photographic backgrounds behind the live demos. */
-#streams:not([data-background="2"]) .calendar-demo {
+#streams[data-background="1"] .calendar-demo {
   --card-image:url("assets/card-backgrounds/teal-amber-1.jpg");
 }
-#streams:not([data-background="2"]) .wearable-demo {
+#streams[data-background="1"] .wearable-demo {
   --card-image:url("assets/card-backgrounds/teal-amber-2.jpg");
 }
-#streams:not([data-background="2"]) .ai-connections {
+#streams[data-background="1"] .ai-connections {
   --card-image:url("assets/card-backgrounds/teal-amber-3.jpg");
 }
-#streams:not([data-background="2"]) .integration-demo {
+#streams[data-background="1"] .integration-demo {
   --grid-filter:none;
   --grid-blend:screen;
   --grid-opacity:.19;
   background:#102521 var(--card-image) center / cover no-repeat;
 }
-#streams:not([data-background="2"]) .integration-demo::before {
+#streams[data-background="1"] .integration-demo::before {
   background:rgb(5 8 9 / 24%);
 }
-#streams:not([data-background="2"]) :is(.calendar-join, .ai-traces) {
+#streams[data-background="1"] :is(.calendar-join, .ai-traces) {
   stroke:rgb(255 255 255 / 66%);
+}
+
+/* A cool slate field with diffuse light centered on the product UI. */
+#streams[data-background="3"] .integration-demo {
+  --grid-opacity:.15;
+  background:linear-gradient(140deg, #c2cfd6 0%, #a5b6c1 48%, #738897 100%);
+}
+#streams[data-background="3"] .integration-demo::before {
+  background:radial-gradient(ellipse 65% 58% at 49% var(--fog-y, 50%),
+    rgb(251 254 255 / 93%) 0%, rgb(238 246 249 / 76%) 35%,
+    rgb(225 236 242 / 27%) 66%, transparent 100%);
+}
+#streams[data-background="3"] .calendar-demo { --fog-y:60%; }
+#streams[data-background="3"] :is(.calendar-day, .wearable-sheet) {
+  box-shadow:0 4px 14px rgb(30 49 64 / 14%);
 }

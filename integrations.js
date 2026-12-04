@@ -100,7 +100,7 @@
   picker.setAttribute('role', 'group');
   picker.setAttribute('aria-label', 'Integrations backgrounds');
 
-  const choices = ['Teal and amber', 'Silver glow'];
+  const choices = ['Teal and amber', 'Silver glow', 'Lighter Slate & Fog'];
   choices.forEach((label, i) => {
     const button = document.createElement('button');
     const value = String(i + 1);
@@ -120,7 +120,8 @@
   });
 
   function sync() {
-    const selected = new URLSearchParams(location.search).get('integrations') === '2' ? '2' : '1';
+    const requested = new URLSearchParams(location.search).get('integrations');
+    const selected = Array.from(picker.children).some(button => button.textContent === requested) ? requested : '1';
     section.dataset.background = selected;
     for (const button of picker.children) {
       button.setAttribute('aria-pressed', String(button.textContent === selected));

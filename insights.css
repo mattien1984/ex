@@ -35,16 +35,21 @@
   right:max(-27ch, calc(50% - 50vw + 8px));
   transform:translateY(calc(var(--callout-step) * -33.3333%));
   width:min(30ch,41.4%); margin:0; padding:13.8px 17.25px 15.525px;
-  background:linear-gradient(115deg,#fff 20%,#e0ebe8); color:#102121; text-align:left;
+  background:transparent; color:#081112; text-align:left;
   border:0; border-radius:0; box-shadow:none;
   font:400 clamp(13.8px,.98325vw,15.525px)/1.4 var(--sans);
   visibility:hidden; opacity:0; translate:0 9px; pointer-events:none;
   transition:opacity 180ms ease-in, translate 180ms ease-in, visibility 0s 180ms;
 }
 #insightLine::before {
-  content:""; position:absolute; right:calc(100% - 0.5px); top:50%;
-  width:.68em; height:1.25em; transform:translateY(-50%);
-  background:#fff; clip-path:polygon(0 50%,100% 0,100% 100%);
+  /* One pane includes the pointer so the frost is continuous at its base. */
+  --tip:.68em;
+  content:""; position:absolute; z-index:-1; inset:0 0 0 calc(-1 * var(--tip));
+  background:linear-gradient(115deg, rgb(255 255 255 / 81%), rgb(223 236 233 / 70%));
+  -webkit-backdrop-filter:blur(14px) saturate(.78);
+  backdrop-filter:blur(14px) saturate(.78);
+  clip-path:polygon(var(--tip) 0, 100% 0, 100% 100%, var(--tip) 100%,
+    var(--tip) calc(50% + .625em), 0 50%, var(--tip) calc(50% - .625em));
 }
 #insightLine.is-open {
   visibility:visible; opacity:1; translate:0 0;
