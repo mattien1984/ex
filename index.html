@@ -3,12 +3,15 @@
 <head>
 <meta name="robots" content="noindex,nofollow">
 <script>
-  // An existing review worker may still intercept this page's styles and scripts.
-  // Refresh once when its public-asset manifest takes over.
+  // Move returning reviewers off the previously cached protected-asset worker.
   const reviewWorker = navigator.serviceWorker?.controller;
-  if (reviewWorker && new URL(reviewWorker.scriptURL).pathname === new URL('worker.js', location.href).pathname) {
-    navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), {once:true});
-    navigator.serviceWorker.getRegistration().then(reg => reg?.update()).catch(() => {});
+  const publicWorkerURL = new URL('worker.js?v=open-home-stars', location.href);
+  if (reviewWorker && new URL(reviewWorker.scriptURL).pathname === publicWorkerURL.pathname &&
+      reviewWorker.scriptURL !== publicWorkerURL.href) {
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (navigator.serviceWorker.controller?.scriptURL === publicWorkerURL.href) location.reload();
+    });
+    navigator.serviceWorker.register(publicWorkerURL, {updateViaCache:'none'}).catch(() => {});
   }
 </script>
 <meta charset="utf-8">
