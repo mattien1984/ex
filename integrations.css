@@ -1,25 +1,31 @@
 /* The three demos share the check-in cards’ silver highlight and softly shaded base. */
-#streams .integration-demo {
+#streams .integration-demo,
+#how[data-option="2"] .cx-checkin-window {
   background:
     radial-gradient(ellipse 135% 90% at var(--sheen-x,50%) -12%,
       var(--sheen) 6%, var(--silver) 49%, transparent 100%),
     linear-gradient(155deg,var(--tint),var(--slate) 70%,#a6b5b6);
 }
-.calendar-demo {
+.calendar-demo,
+#how[data-option="2"] .cx-checkins > li:nth-child(1) {
   --sheen-x:24%; --sheen:#f8fbf9; --silver:#e1ede7; --tint:#cedfd8; --slate:#adc6bf;
 }
-.wearable-demo {
+.wearable-demo,
+#how[data-option="2"] .cx-checkins > li:nth-child(2) {
   --sheen-x:58%; --sheen:#f6fafc; --silver:#e0ebef; --tint:#d2e0e6; --slate:#b0c4cd;
 }
-.ai-connections {
+.ai-connections,
+#how[data-option="2"] .cx-checkins > li:nth-child(3) {
   --sheen-x:12%; --sheen:#f9f8f1; --silver:#e9ebe1; --tint:#d8e0d6; --slate:#b8c9c0;
 }
-#streams .integration-demo::before {
+#streams .integration-demo::before,
+#how[data-option="2"] .cx-checkin-window::before {
   background:radial-gradient(ellipse 66% 63% at 50% 52%,
     rgb(255 255 255 / 62%), rgb(255 255 255 / 30%) 55%, transparent 100%);
 }
 /* Keep the Existence grid behind all three demos in every background option. */
-#streams .integration-demo > ex-grid[static] {
+#streams .integration-demo > ex-grid[static],
+#how[data-option="2"] .cx-checkin-window > ex-grid[static] {
   filter:var(--grid-filter, invert(1));
   mix-blend-mode:var(--grid-blend, multiply);
   opacity:var(--grid-opacity, .23);

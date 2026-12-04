@@ -248,9 +248,11 @@
   align-items:center; column-gap:7%; background:transparent;
 }
 #how[data-option="2"] .cx-checkin-window {
-  aspect-ratio:10 / 7; border-radius:6.5% / 9.3%; background:#fff;
+  aspect-ratio:10 / 7; border-radius:6.5% / 9.3%;
 }
-#how[data-option="2"] .cx-checkin-window > ex-grid { display:none; }
+#how[data-option="2"] .cx-checkin-window::before {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+}
 /* Each live demo has its own crop within the same 480 × 336 design space. */
 #how[data-option="2"] .ck-calendar {
   top:32px; left:63px; scale:.78; transform-origin:top left;
