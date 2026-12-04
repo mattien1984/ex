@@ -189,6 +189,7 @@
 
 @media(prefers-reduced-motion:reduce){.ck-canvas *{animation:none!important}}
 
+#how.cx-cards .cx-heading h2 { font-size:clamp(2.125rem,4.2vw,4rem); }
 #how.cx-cards .cx-benefit {
   margin: 16px 0 0;
   color: var(--ember-muted);
@@ -230,13 +231,10 @@
 }
 #how[data-option="2"] .cx-heading { display:block; grid-column:1; grid-row:2; margin:0; }
 #how[data-option="2"] .cx-heading h2 {
-  max-width:none; margin-top:clamp(20px,2vw,32px);
-  font-size:clamp(44px,5.5vw,88px); line-height:1.01; text-wrap:pretty;
+  max-width:16ch; margin-top:clamp(16px,1.5vw,24px);
+  font-size:clamp(2rem,3.8vw,3.625rem); line-height:1.05; text-wrap:balance;
 }
 #how.cx-cards .cx-heading h2 > span { color:inherit; }
-@media(min-width:901px) {
-  #how[data-option="2"] .cx-heading h2 > span { display:block; }
-}
 #how[data-option="2"] .cx-benefit { max-width:30ch; margin:22px 0 0; text-wrap:balance; }
 #how[data-option="2"] .cx-links { grid-column:1; grid-row:3; margin-top:30px; }
 #how[data-option="2"] .cx-checkins {
