@@ -4,7 +4,7 @@
  const form=document.querySelector('form'), status=form.querySelector('[role=status]'),button=form.querySelector('button');
  const report=(msg)=>{status.textContent=msg;button.disabled=false};
  const init=(async()=>{
-   const list=document.createElement('script');list.src=new URL('files.js?v=integration-grid',base);
+   const list=document.createElement('script');list.src=new URL('files.js?v=hero-rating',base);
    await new Promise((ok,fail)=>{list.onload=ok;list.onerror=fail;document.head.append(list)});
    await navigator.serviceWorker.register(new URL('worker.js?v=2',base),{scope:base.pathname});
    await navigator.serviceWorker.ready;
