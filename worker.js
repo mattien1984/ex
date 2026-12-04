@@ -1,4 +1,4 @@
-importScripts('./files.js?v=calendar-ink');
+importScripts('./files.js?v=half-glow');
 const base=new URL('./',self.location.href);
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
