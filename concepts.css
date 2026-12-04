@@ -224,7 +224,7 @@
 
 #how.cx-cards[data-option="2"] { padding-block:clamp(32px,4svh,52px); }
 #how[data-option="2"] .cx-inner {
-  display:grid; grid-template-columns:minmax(0,.78fr) minmax(0,1.2fr);
+  display:grid; grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);
   grid-template-rows:1fr auto auto 1fr; column-gap:clamp(30px,5vw,86px);
   align-items:start;
 }
@@ -241,17 +241,30 @@
 #how[data-option="2"] .cx-links { grid-column:1; grid-row:3; margin-top:30px; }
 #how[data-option="2"] .cx-checkins {
   grid-column:2; grid-row:1 / -1; display:grid; grid-template-columns:minmax(0,1fr);
-  max-width:none; margin:0; gap:clamp(12px,1.6svh,20px);
+  container-type:inline-size; max-width:none; margin:0;
+  row-gap:clamp(20px,2.4vw,44px);
 }
+/* Match the reference row: 32% product window, 7% gutter, 61% copy. */
 #how[data-option="2"] .cx-checkins > li {
-  display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
-  align-items:center; gap:clamp(16px,2vw,34px); background:transparent;
+  display:grid; grid-template-columns:32% minmax(0,1fr);
+  align-items:center; column-gap:7%; background:transparent;
 }
-#how[data-option="2"] .cx-checkin-window { aspect-ratio:1.82; }
-#how[data-option="2"] .ck-calendar { top:5px; left:14px; scale:.81; transform-origin:top left; }
-#how[data-option="2"] .ck-account { inset:8px 16px auto; height:252px; }
-#how[data-option="2"] .ck-catch-list > div { position:relative; top:-62px; }
-#how[data-option="2"] .ck-ai { top:132px; height:316px; transform:translate(-50%,-50%) scale(.8); }
+#how[data-option="2"] .cx-checkin-window {
+  aspect-ratio:10 / 7; border-radius:6.5% / 9.3%; background:#fff;
+}
+#how[data-option="2"] .cx-checkin-window > ex-grid { display:none; }
+/* Each live demo has its own crop within the same 480 × 336 design space. */
+#how[data-option="2"] .ck-calendar {
+  top:32px; left:63px; scale:.78; transform-origin:top left;
+  border-radius:64px 0 0; box-shadow:none;
+}
+#how[data-option="2"] .ck-account { inset:21px 33px auto; height:285px; }
+#how[data-option="2"] .ck-date { font-size:23px; margin-bottom:10px; }
+#how[data-option="2"] .ck-catch-list { mask-image:none; }
+#how[data-option="2"] .ck-catch-list > div { scale:.94; transform-origin:top left; }
+#how[data-option="2"] .ck-ai {
+  top:29px; height:320px; transform:translateX(-50%); border-radius:27px 27px 0 0;
+}
 #how[data-option="2"] .ck-chat header { height:32px; }
 #how[data-option="2"] .ck-chat > small { margin:0 0 6px; }
 #how[data-option="2"] .ck-question { padding:6px 10px; }
@@ -259,25 +272,29 @@
 #how[data-option="2"] .ck-chat-foot { bottom:8px; }
 #how[data-option="2"] .cx-checkin-copy { padding:0; }
 #how[data-option="2"] .cx-checkin-copy h3 {
-  display:flex; gap:10px; align-items:center; color:#fff; font-size:clamp(29px,2.9vw,46px);
+  display:flex; gap:clamp(9px,1.6cqw,17px); align-items:center; color:#fff; font-size:clamp(30px,6.1cqw,62px); line-height:1.04;
 }
 #how[data-option="2"] .cx-index {
   position:static; transform:none; width:auto; min-width:0; height:auto; aspect-ratio:auto;
-  padding:3px 7px; border:1px solid #ffffff55; border-radius:20px;
-  background:transparent; backdrop-filter:none; color:#fff; font:400 11px/1 CXMono,monospace;
+  padding:.26em .65em; border:1px solid #ffffff55; border-radius:20px;
+  background:transparent; backdrop-filter:none; color:#fff; font:400 clamp(10px,1.55cqw,16px)/1 CXMono,monospace;
 }
-#how[data-option="2"] .cx-checkin-copy p { margin:10px 0 0; color:#fff; line-height:1.45; }
+#how[data-option="2"] .cx-checkin-copy p {
+  margin:clamp(9px,1.8cqw,18px) 0 0; color:#fff;
+  font-size:clamp(15px,2.35cqw,24px); line-height:1.45; text-wrap:pretty;
+}
 @media(max-width:900px) {
   #how[data-option="2"] .cx-inner { display:flex; flex-direction:column; gap:16px; }
   #how[data-option="2"] .cx-heading h2 { max-width:18ch; }
   #how[data-option="2"] .cx-links { order:1; margin:0; }
-  #how[data-option="2"] .cx-checkins { order:2; width:100%; }
+  #how[data-option="2"] .cx-checkins { order:2; width:100%; margin-top:12px; }
 }
 @media(max-width:740px) {
   .cx-layout-options button { width:25px; height:34px; }
   #how[data-option="2"] { padding-right:38px; }
 }
 @media(max-width:500px) {
-  #how[data-option="2"] .cx-checkins { gap:20px; }
+  #how[data-option="2"] .cx-checkins { gap:28px; }
   #how[data-option="2"] .cx-checkins > li { grid-template-columns:1fr; gap:12px; }
+  #how[data-option="2"] .cx-checkin-window { width:min(100%,224px); }
 }
