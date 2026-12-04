@@ -189,7 +189,7 @@ a:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}`;
 .sep{margin:0 .34em}
 .policies a{text-decoration:underline transparent;text-underline-offset:4px;transition:text-decoration-color .25s}
 .policies a:hover{text-decoration-color:rgba(255,255,255,.7)}
-.legal{justify-self:end;font:400 12px/1.5 ${SANS};text-transform:uppercase;white-space:nowrap;color:#fff}
+.legal{justify-self:end;font:400 12px/1.5 ${SANS};text-transform:uppercase;white-space:nowrap;color:var(--ember-muted,#fff)}
 @media (max-width:1099.98px){.in{grid-template-columns:minmax(0,1fr);justify-items:center;gap:22px;text-align:center}.logo,.legal{justify-self:center}}
 @media (max-width:900px){.pages{display:flex}}
 @media (max-width:760px){.in{padding:0 16px}}
