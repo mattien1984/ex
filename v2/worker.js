@@ -1,4 +1,4 @@
-importScripts('./files.js?v=account-rows');
+importScripts('./files.js?v=clear-stage');
 const base=new URL('./',self.location.href);
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
