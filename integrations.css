@@ -93,7 +93,7 @@
 #streams:not([data-background="2"]) .integration-demo {
   --grid-filter:none;
   --grid-blend:screen;
-  --grid-opacity:.48;
+  --grid-opacity:.19;
   background:#102521 var(--card-image) center / cover no-repeat;
 }
 #streams:not([data-background="2"]) .integration-demo::before {
