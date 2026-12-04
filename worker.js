@@ -1,4 +1,4 @@
-importScripts('./files.js?v=faq-black');
+importScripts('./files.js?v=ember-integrations');
 const base=new URL('./',self.location.href);
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
