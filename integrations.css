@@ -74,3 +74,26 @@
 #streams .merge-date { color:#cbd3d0; }
 #streams .calendar-hour[data-source="personal"] span { background:#2e6e66; }
 #streams .calendar-hour[data-source="work"] span { background:#236977; }
+
+/* Option 1 uses the three photographic backgrounds behind the live demos. */
+#streams:not([data-background="2"]) .calendar-demo {
+  --card-image:url("assets/card-backgrounds/teal-amber-1.jpg");
+}
+#streams:not([data-background="2"]) .wearable-demo {
+  --card-image:url("assets/card-backgrounds/teal-amber-2.jpg");
+}
+#streams:not([data-background="2"]) .ai-connections {
+  --card-image:url("assets/card-backgrounds/teal-amber-3.jpg");
+}
+#streams:not([data-background="2"]) .integration-demo {
+  background:#102521 var(--card-image) center / cover no-repeat;
+}
+#streams:not([data-background="2"]) .integration-demo::before {
+  background:none;
+}
+#streams:not([data-background="2"]) .integration-demo > ex-grid[static] {
+  opacity:0;
+}
+#streams:not([data-background="2"]) :is(.calendar-join, .ai-traces) {
+  stroke:rgb(255 255 255 / 66%);
+}

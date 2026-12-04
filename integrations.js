@@ -90,3 +90,45 @@
   document.addEventListener('visibilitychange', sync);
   reducedMotion.addEventListener('change', sync);
 })();
+
+(() => {
+  const section = document.querySelector('#streams');
+  if (!section) return;
+  const picker = document.createElement('div');
+  picker.className = 'cx-layout-options';
+  picker.hidden = true;
+  picker.setAttribute('role', 'group');
+  picker.setAttribute('aria-label', 'Integrations backgrounds');
+
+  const choices = ['Teal and amber', 'Silver glow'];
+  choices.forEach((label, i) => {
+    const button = document.createElement('button');
+    const value = String(i + 1);
+    button.type = 'button';
+    button.textContent = value;
+    button.title = label;
+    button.setAttribute('aria-label', 'Option ' + value + ', ' + label);
+    button.setAttribute('aria-controls', section.id);
+    button.addEventListener('click', () => {
+      const url = new URL(location.href);
+      if (value === '1') url.searchParams.delete('integrations');
+      else url.searchParams.set('integrations', value);
+      history.replaceState(history.state, '', url);
+      sync();
+    });
+    picker.append(button);
+  });
+
+  function sync() {
+    const selected = new URLSearchParams(location.search).get('integrations') === '2' ? '2' : '1';
+    section.dataset.background = selected;
+    for (const button of picker.children) {
+      button.setAttribute('aria-pressed', String(button.textContent === selected));
+    }
+  }
+  sync();
+  window.addEventListener('popstate', sync);
+  document.body.append(picker);
+  new IntersectionObserver(([entry]) => { picker.hidden = !entry.isIntersecting; },
+    {rootMargin:'-40% 0px -40% 0px'}).observe(section);
+})();
