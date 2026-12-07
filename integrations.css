@@ -86,27 +86,36 @@
 #streams .calendar-hour[data-source="personal"] span { background:#2e6e66; }
 #streams .calendar-hour[data-source="work"] span { background:#236977; }
 
-/* Option 1 uses the three photographic backgrounds behind the live demos. */
-#streams[data-background="1"] .calendar-demo {
+/* Both teal-and-amber options use the same artwork and grid. */
+#streams:is([data-background="1"], [data-background="4"]) .calendar-demo {
   --card-image:url("assets/card-backgrounds/teal-amber-1.jpg");
 }
-#streams[data-background="1"] .wearable-demo {
+#streams:is([data-background="1"], [data-background="4"]) .wearable-demo {
   --card-image:url("assets/card-backgrounds/teal-amber-2.jpg");
 }
-#streams[data-background="1"] .ai-connections {
+#streams:is([data-background="1"], [data-background="4"]) .ai-connections {
   --card-image:url("assets/card-backgrounds/teal-amber-3.jpg");
 }
-#streams[data-background="1"] .integration-demo {
+#streams:is([data-background="1"], [data-background="4"]) .integration-demo {
   --grid-filter:none;
   --grid-blend:screen;
   --grid-opacity:.19;
   background:#102521 var(--card-image) center / cover no-repeat;
 }
-#streams[data-background="1"] .integration-demo::before {
+#streams:is([data-background="1"], [data-background="4"]) .integration-demo::before {
   background:rgb(5 8 9 / 24%);
 }
-#streams[data-background="1"] :is(.calendar-join, .ai-traces) {
+#streams:is([data-background="1"], [data-background="4"]) :is(.calendar-join, .ai-traces) {
   stroke:rgb(255 255 255 / 66%);
+}
+
+#streams[data-background="4"] .integration-card {
+  background:
+    radial-gradient(ellipse 90% 32% at 0% 106%, rgb(255 255 255 / 9%), transparent 78%),
+    linear-gradient(135deg, #101112 30%, #252729 100%);
+}
+#streams[data-background="4"] .integration-copy :is(h3, p) {
+  color:#fff;
 }
 
 /* A cool slate field with diffuse light centered on the product UI. */
