@@ -191,8 +191,10 @@
 }
 #streams .integration-visual {order:-1; min-width:0; align-self:stretch; container-type:inline-size;}
 #streams .integration-visual .integration-demo {
-  height:100%; min-height:150px; aspect-ratio:1.74; padding-block:1cqw;
+  height:100%; min-height:168px; aspect-ratio:1.55; padding-block:1cqw;
 }
+#streams .integration-demo > :is(.calendar-merge, .wearable-sheet, .ai-exchange) {scale:1.09;}
+#streams .calendar-demo {grid-template-columns:minmax(0,1fr);}
 #streams .wearable-demo {padding-inline:9cqw;}
 #streams .wearable-key {padding:1.3cqw 3cqw;}
 #streams .calendar-join {height:7cqw;}
