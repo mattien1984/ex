@@ -356,11 +356,16 @@
 #how[data-option="1"] .cx-checkins > li { display:flex; flex-direction:column; gap:clamp(17px,1.5vw,26px); background:none; }
 #how[data-option="1"] .cx-checkin-copy { padding:0; }
 #how[data-option="1"] .cx-checkin-copy h3 {
-  display:flex; gap:clamp(12px,1.3vw,22px); align-items:center;
-  font-size:clamp(27px,2.75vw,48px); color:#fff;
+  --step-badge-size:1.45rem;
+  --step-type-size:clamp(27px,2.75vw,48px);
+  --step-line-height:calc(1.08 * var(--step-type-size));
+  display:grid; grid-template-columns:var(--step-badge-size) minmax(0,1fr);
+  gap:clamp(12px,1.3vw,22px); align-items:start;
+  font-size:var(--step-type-size); line-height:var(--step-line-height); color:#fff;
 }
 #how[data-option="1"] .cx-index {
-  position:static; transform:none; width:1.45rem; height:1.45rem; min-width:0;
+  position:static; transform:none; width:var(--step-badge-size); height:var(--step-badge-size); min-width:0;
+  margin-top:calc((var(--step-line-height) - var(--step-badge-size)) / 2);
   border-radius:0; background:white; color:#111; font:400 10px/1 CXMono,monospace; backdrop-filter:none;
 }
 #how[data-option="1"] .cx-checkin-copy p {
