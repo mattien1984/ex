@@ -355,7 +355,7 @@
 #how[data-option="1"] .cx-checkin-copy {
   --step-badge-size:min(15%,clamp(32px,3.3vw,49px));
   margin-top:7%;
-  padding:2% 0 0 calc(8% + var(--step-badge-size));
+  padding:2% 0 0 calc(4% + var(--step-badge-size));
 }
 #how[data-option="1"] .cx-checkin-copy h3 {
   display:block; font-size:clamp(24px,2vw,34px); line-height:1.04; color:#fff;
