@@ -6,7 +6,7 @@ window.ExistenceInsights = function ({screen, rail, line, reduced}) {
   const summaryEndHold = 1500 * playbackRate;
   const records = [
     {name:'Summary', film:'summary', duration:summaryHold+summaryScroll+summaryEndHold, line:'Uncover patterns, connections, and opportunities within your time that you might never see on your own.'},
-    {name:'Alignment', film:'dx-alignment', media:'dx-alignment-patterns', entry:'dx-alignment-patterns-entry', still:'dx-alignment-patterns-still', start:0, duration:7500, line:'Set weekly time goals for Work, Life, Health, and Sleep. See how closely your actual time matches.'},
+    {name:'Alignment', film:'dx-alignment', media:'dx-alignment-patterns', entry:'dx-alignment-patterns-entry', still:'dx-alignment-patterns-still', start:0, scoreRevealEnd:26/24, duration:7500, line:'Set weekly time goals for Work, Life, Health, and Sleep. See how closely your actual time matches.'},
     {name:'Energy', film:'dx-energy', media:'dx-energy-patterns', entry:'dx-energy-patterns-entry', still:'dx-energy-patterns-still', start:0, duration:7500, line:'Discover the activities, people, and places connected to your highest and lowest energy.'},
     {name:'Time', film:'dx-time', entry:'dx-time-entry', start:.6, end:4.8, still:'dx-time-open', duration:6200, line:'See how your time is distributed across every part of your life.'},
   ];
@@ -133,9 +133,11 @@ window.ExistenceInsights = function ({screen, rail, line, reduced}) {
   }
 
   function tick(now){
-    elapsed += last ? Math.min(100,now-last) * playbackRate : 0;
-    last=now;
     const record=records[selected];
+    const rate=record.scoreRevealEnd && record.video.currentTime < record.scoreRevealEnd ? 1.4 : playbackRate;
+    if(record.video && record.video.playbackRate!==rate)record.video.playbackRate=rate;
+    elapsed += last ? Math.min(100,now-last) * rate : 0;
+    last=now;
     if(selected===0)drawSummary();
     if(record.video && record.end && !record.video.paused && record.video.currentTime>=record.end){
       record.video.pause();

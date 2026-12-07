@@ -426,7 +426,7 @@
 }
 #how[data-finish="photo"] .cx-checkins > :nth-child(3) { --checkin-photo:url("assets/v9/hero.jpg"); }
 #how[data-finish="photo"] .cx-checkin-art { transform:scale(.86); transform-origin:bottom right; overflow:hidden; }
-#how[data-finish="photo"] .cx-checkins > :first-child .cx-checkin-art { transform:scale(.93); }
+#how[data-finish="photo"] .cx-checkins > :first-child .cx-checkin-art { bottom:-3px; transform:scale(.93); }
 #how[data-finish="photo"] .cx-checkins > :nth-child(2) .cx-checkin-art { transform-origin:center; }
 #how[data-finish="photo"] .cx-checkins > :last-child .cx-checkin-art { transform:scale(.915); transform-origin:center; }
 #how[data-finish="photo"] .cx-checkins > :nth-child(n+2) .ck-canvas { top:50%; }
@@ -444,7 +444,7 @@
   mask-image:linear-gradient(to bottom, transparent, #000 8%, #000 88%, transparent);
 }
 #how[data-finish="photo"] .ck-ai {
-  top:0; box-shadow:var(--module-glow);
+  top:0; box-shadow:0 0 26px 3px rgb(255 255 255 / 10%), 0 2px 56px 10px rgb(255 255 255 / 9%);
 }
 @media(max-width:1000px) {
   #how.cx-cards[data-option="1"] { padding-right:max(44px,6.2vw); }
