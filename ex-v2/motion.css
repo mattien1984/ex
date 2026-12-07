@@ -1,0 +1,71 @@
+@media (prefers-reduced-motion:no-preference) {
+  .card-track.can-pin > #dimensions { top:var(--row-pin-top,0px); }
+  .week-track {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    margin-top:calc(-1 * var(--week-overlap));
+  }
+  .week-track.is-waiting { opacity:0; pointer-events:none; }
+  .week-track > #insightSection { grid-row:1; position:sticky; top:0; align-self:start; }
+  .week-track > .week-runway { grid-row:2; height:calc(var(--week-overlap) + clamp(660px,165svh,1600px)); }
+}
+.week-runway {
+  height:clamp(360px,90svh,880px);
+  position:relative;
+  pointer-events:none;
+}
+.week-runway h2 { position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%); }
+#insightSection .week-bridge-title,.week-runway h2 {
+  font:400 clamp(2rem,min(4.25vw,7svh),4.25rem)/1.055 var(--serif);
+  color:#14201b;letter-spacing:-.038em;text-align:center;text-wrap:balance;
+}
+#insightSection .week-bridge-title {
+  --title-lower:clamp(0px,calc(12svh - 58px),32px);
+  position:absolute;z-index:3;top:calc(var(--navh) + clamp(20px,4.8svh,60px) + var(--title-lower));
+  left:50%;width:min(calc(100% - 40px),23ch);margin:0;
+  opacity:0;visibility:hidden;pointer-events:none;transform:translateX(-50%);
+}
+#insightSection.week-bridge-on .week-bridge-title { visibility:visible;opacity:var(--week-headline); }
+#insightSection.week-bridge-on .frame {
+  transform-origin:55% 52%;background:transparent;
+  box-shadow:0 2px 5px -2px rgb(20 32 27 / calc(.12 * var(--week-chrome))),0 8px 18px -8px rgb(20 32 27 / calc(.10 * var(--week-chrome)));
+}
+#insightSection.week-bridge-on .frame__in,
+#insightSection.week-bridge-on .week-bridge-app { background:transparent !important; }
+#insightSection.week-bridge-on .frame__in::before {
+  content:"";position:absolute;inset:0;background:#000;opacity:var(--week-chrome);
+}
+.week-bridge-on .week-bridge-app > :not(.week-bridge-events) { opacity:var(--week-chrome) !important; }
+.week-bridge-on .week-bridge-app > .week-bridge-label { opacity:var(--week-labels) !important; }
+.week-bridge-on .week-bridge-cell {
+  --arrived:clamp(0,(var(--week-clock) - var(--week-arrival)) * 11,1);
+  opacity:var(--arrived) !important;
+  translate:0 calc((1 - var(--arrived)) * 6px);
+}
+@media (max-width:700px) {
+  #insightSection.week-bridge-on { overflow:clip; }
+  #insightSection .week-bridge-title { top:calc(var(--navh) + 24px + min(16px,var(--title-lower)));width:min(19ch,calc(100% - 24px)); }
+  #insightSection.week-bridge-on .frame { transform-origin:55% 52%; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .week-runway { height:auto;padding:clamp(38px,7vw,96px) 20px; }
+  .week-runway h2 { position:static;width:min(100%,23ch);height:auto;margin:0 auto;clip-path:none;overflow:visible; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .week-runway h2 + h2 { margin-top:2em; }
+}
+
+/* Continue the existing sticky calendar after the handoff reaches its final frame. */
+@media (prefers-reduced-motion:no-preference) {
+  .week-track::after {content:""; grid-row:3; height:100svh; pointer-events:none;}
+  #insightSection .h10__shot {
+    --walkthrough-gap:calc(var(--rail-height) + var(--rail-gap));
+    --rail-lift:clamp(10px, 2svh, 20px);
+  }
+  #insightSection .h10__shot .frame {
+    translate:0 calc(-1 * var(--walkthrough-gap) + (var(--walkthrough-gap) - var(--rail-lift)) * var(--insight-shift,0));
+  }
+  #insightSection .insight-controls { translate:0 calc(-1 * var(--rail-lift)); }
+}
+#insightSection #insights p { max-width:58ch; margin-inline:auto; text-wrap:balance; }
