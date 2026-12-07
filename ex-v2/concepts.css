@@ -361,7 +361,7 @@
   display:block; font-size:clamp(24px,2vw,34px); line-height:1.04; color:#fff;
 }
 #how[data-option="1"] .cx-index {
-  position:absolute; top:0; left:1%; transform:none;
+  position:absolute; top:0; left:1%; transform:scale(.8); transform-origin:left center;
   width:var(--step-badge-size); height:auto; aspect-ratio:1;
   border-radius:0; background:white; color:#111; letter-spacing:0;
   font:400 clamp(14px,1.35vw,21px)/1 CXMono,monospace; backdrop-filter:none;
