@@ -293,7 +293,7 @@ main{position:relative;z-index:1}
 .close__in{padding:0 var(--gut) clamp(120px,14vw,210px)}
 .close h2{font:400 clamp(2.3rem,4.2vw,4.6rem)/1.05 var(--serif);letter-spacing:-.012em;color:#fff;max-width:14ch;margin:0 auto;text-wrap:balance}
 .close p{margin:clamp(16px,1.7vw,26px) auto 0;max-width:26em;font:400 var(--p)/1.55 var(--sans);color:var(--ink2);text-wrap:balance}
-.close__signup{display:grid;justify-items:center;gap:12px}
+.close__rating{display:grid;justify-items:center;gap:8px;margin-top:12px;color:var(--ember-muted);font:400 .8125rem/1.2 var(--sans)}
 #closing-trial{color:var(--ember-muted);font:400 .8125rem/1.2 var(--sans)}
 .close__ctas{position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:14px;margin-top:clamp(28px,3vw,40px)}
 
@@ -354,7 +354,7 @@ main{position:relative;z-index:1}
 #heroCopy .hero__ctas .badge,#heroCopy .hero__ctas .badge img{height:44px}
 #heroCopy .hero__rate{flex-direction:column;gap:8px;margin-top:12px;font-size:.8125rem}
 .hero__rating{display:flex;align-items:center;gap:8px}
-#heroCopy .hero__stars svg{width:12px;height:12px}
+:is(#heroCopy,.close__rating) .hero__stars svg{width:12px;height:12px}
 .h10__calwrap{position:relative;inset:auto;width:100%;height:auto;min-height:0;flex:1;
   align-items:flex-start;justify-content:center;container-type:size}
 .h10__shot{width:min(100%,1040px,max(560px,184cqh))}
@@ -610,11 +610,11 @@ body { background:transparent; }
           <div class="hero__rate hin0" id="heroRate">
             <div class="hero__rating">
               <span class="hero__stars" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path id="rating-full-star" d="M12 2.4l2.95 6.2 6.8.78-5.03 4.66 1.36 6.72L12 17.4l-6.08 3.36 1.36-6.72L2.25 9.38l6.8-.78z"/></svg>
                 <svg viewBox="0 0 24 24"><path d="M12 2.4l2.95 6.2 6.8.78-5.03 4.66 1.36 6.72L12 17.4l-6.08 3.36 1.36-6.72L2.25 9.38l6.8-.78z"/></svg>
                 <svg viewBox="0 0 24 24"><path d="M12 2.4l2.95 6.2 6.8.78-5.03 4.66 1.36 6.72L12 17.4l-6.08 3.36 1.36-6.72L2.25 9.38l6.8-.78z"/></svg>
                 <svg viewBox="0 0 24 24"><path d="M12 2.4l2.95 6.2 6.8.78-5.03 4.66 1.36 6.72L12 17.4l-6.08 3.36 1.36-6.72L2.25 9.38l6.8-.78z"/></svg>
-                <svg viewBox="0 0 24 24"><path d="M12 2.4l2.95 6.2 6.8.78-5.03 4.66 1.36 6.72L12 17.4l-6.08 3.36 1.36-6.72L2.25 9.38l6.8-.78z"/></svg>
-                <svg viewBox="0 0 24 24"><defs><linearGradient id="hero-star-fill"><stop offset="90%" stop-color="#ffd500"/><stop offset="90%" stop-color="#686150"/></linearGradient></defs><path fill="url(#hero-star-fill)" d="M12 2.4l2.95 6.2 6.8.78-5.03 4.66 1.36 6.72L12 17.4l-6.08 3.36 1.36-6.72L2.25 9.38l6.8-.78z"/></svg>
+                <svg viewBox="0 0 24 24"><defs><linearGradient id="hero-star-fill"><stop offset="90%" stop-color="#ffd500"/><stop offset="90%" stop-color="#686150"/></linearGradient></defs><path id="rating-partial-star" fill="url(#hero-star-fill)" d="M12 2.4l2.95 6.2 6.8.78-5.03 4.66 1.36 6.72L12 17.4l-6.08 3.36 1.36-6.72L2.25 9.38l6.8-.78z"/></svg>
               </span>
               <span>4.9 on the App Store</span>
             </div>
@@ -782,10 +782,21 @@ body { background:transparent; }
       <h2 >See yourself clearly. Create yourself intentionally.</h2>
       <p>Start with the time you create today.</p>
       <div class="close__ctas">
-        <div class="close__signup"><a aria-describedby="closing-trial" class="btn btn--primary" data-go="pricing" href="../existence-pricing/pricing-site.html">Try it free</a>
-          <span id="closing-trial">14-day free trial</span>
-        </div>
+        <a aria-describedby="closing-trial" class="btn btn--primary" data-go="pricing" href="../existence-pricing/pricing-site.html">Try it free</a>
         <a class="badge" href="https://apps.apple.com/us/app/existence/id6742516623" aria-label="Download on the App Store"><img src="assets/app-store-badge.svg" alt="Download on the App Store"></a>
+      </div>
+      <div class="close__rating">
+        <div class="hero__rating">
+          <span class="hero__stars" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><use href="#rating-full-star"/></svg>
+            <svg viewBox="0 0 24 24"><use href="#rating-full-star"/></svg>
+            <svg viewBox="0 0 24 24"><use href="#rating-full-star"/></svg>
+            <svg viewBox="0 0 24 24"><use href="#rating-full-star"/></svg>
+            <svg viewBox="0 0 24 24"><use href="#rating-partial-star"/></svg>
+          </span>
+          <span>4.9 on the App Store</span>
+        </div>
+        <span id="closing-trial">14-day free trial</span>
       </div>
     </div>
 
