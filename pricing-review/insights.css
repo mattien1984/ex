@@ -1,0 +1,148 @@
+#insightSection .insight-controls { display:grid; grid-template-columns:minmax(0,1fr) var(--rail-height); align-items:stretch; padding:0; gap:6px; background:transparent; }
+#insightSection .insight-controls::before { content:none; }
+.insights-tabs { display:grid; position:relative; isolation:isolate; grid-template-columns:repeat(4,minmax(0,1fr)); border-radius:100px; padding:var(--rail-inset); background:#e8ebe7; }
+.insights-tabs::before { content:""; position:absolute; top:var(--rail-inset); bottom:var(--rail-inset); left:var(--rail-inset); width:calc((100% - 2 * var(--rail-inset))/4); border-radius:inherit; background:white; box-shadow:0 1px 2px #14201b1a; transform:translateX(calc(var(--selection,0)*100%)); transition:transform .28s cubic-bezier(.2,.8,.2,1); }
+.insights-tabs [data-film="summary"] { --icon:"\e895"; }
+#insightSection .insights-tabs [aria-selected="true"] { color:#14201b; }
+#insightSection .insights-play { display:grid; place-items:center; height:var(--rail-height); width:var(--rail-height); padding:0; color:#34483d; background:#e8ebe7; border-radius:50%; }
+#insightSection .insights-play::before { content:""; width:8px; height:11px; border-inline:2px solid currentColor; box-sizing:border-box; }
+#insightSection .insights-play[data-paused="true"]::before { width:0; height:0; border:0; border-block:5px solid transparent; border-left:8px solid currentColor; margin-left:2px; }
+/* Scroll blends the product content over its matching calendar frame. */
+#insightScreen { transition:opacity 140ms ease-out; }
+#insightScreen .insights-layer { position:absolute; inset:0; opacity:0; transition:opacity .26s ease; pointer-events:none; }
+#insightScreen .insights-layer.is-current { opacity:1; }
+/* The calendar below supplies the shared toolbar and navigation rail. Keep the
+   report's scrollport inside the visible crop of that calendar. */
+#insightScreen { container-type:inline-size; }
+#insightScreen .weekly-layer { bottom:auto; height:min(100%, calc(100cqw / var(--insight-frame-ratio))); }
+#insightScreen .insights-summary {
+  position:absolute; inset:11% 0 0 5.6%; overflow:auto; container-type:inline-size;
+  scrollbar-width:thin; scrollbar-color:#555 #101010;
+  background:#080808; color:#fff; text-align:left;
+}
+#insightScreen.can-read .weekly-layer.is-current .insights-summary { pointer-events:auto; }
+.insights-summary:focus-visible { outline:1px solid #b8dedb; outline-offset:-2px; }
+.weekly-report {
+  padding:clamp(14px,3.5cqw,36px) clamp(15px,5cqw,52px);
+  font:400 clamp(14px,1.8cqw,18px)/1.45 var(--sans); color:#c8c9c9;
+}
+.weekly-report .report-date, .report-highlights dt, .weekly-report cite {
+  font:400 clamp(10px,1.35cqw,13px)/1.4 var(--mono);
+  letter-spacing:.06em; text-transform:uppercase; color:#a7aaaa;
+}
+.weekly-report h3, .weekly-report h4 {
+  margin:5px 0 10px; color:#fff; font:400 clamp(25px,4.6cqw,44px)/1.08 var(--serif);
+}
+.weekly-report h4 { font-size:clamp(20px,3cqw,29px); }
+.weekly-report p { max-width:72ch; }
+.weekly-report b { color:white; font-weight:500; }
+.report-highlights {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  margin:1.2em 0; border-block:1px solid #343636; padding:.8em 0;
+}
+.report-highlights > div { padding-inline:clamp(7px,1.8cqw,20px); border-left:1px solid #343636; }
+.report-highlights > div:first-child { border:0; padding-left:0; }
+.report-highlights dd { margin:0; }
+.report-highlights strong {
+  display:block; color:white; margin:4px 0; font:400 clamp(24px,3.8cqw,38px)/1 var(--serif);
+}
+.report-highlights small { color:#aaa; font:400 .48em var(--sans); }
+.report-highlights dd span, .report-media figcaption { font-size:clamp(11px,1.55cqw,15px); color:#b5b8b8; }
+.weekly-report section + section { margin-top:1.6em; }
+.weekly-report blockquote { margin:1em 0; padding:.15em 0 .15em 1em; border-left:2px solid #666; color:#fff; font:400 1.22em/1.35 var(--serif); }
+.weekly-report cite { display:block; margin-top:.6em; }
+.report-media { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:1em; }
+.report-media figure { margin:0; }
+#insightScreen .report-media img { position:static; width:100%; height:auto; aspect-ratio:2.8; object-fit:cover; }
+.report-media figcaption { margin-top:4px; }
+@container (max-width:480px) {
+  .weekly-report { display:flex; flex-direction:column; }
+  .weekly-report header { order:-2; }
+  .weekly-report .report-highlights { order:-1; margin:.2em 0 .8em; padding:.55em 0; }
+  .weekly-report .report-intro { margin-bottom:1.2em; }
+}
+@media(max-width:700px) {
+  #insightSection .frame:has(.weekly-layer.is-current) #insightLine {
+    top:calc(100% + 6px); right:0; width:min(290px, 90%);
+  }
+}
+@media(max-width:520px) {
+  #insightSection .insight-controls { grid-template-columns:minmax(0,1fr) 30px; gap:4px; align-items:center; }
+  #insightSection .insights-play { width:30px; height:30px; }
+  #insightSection .insights-tabs { min-height:var(--rail-height); --rail-inset:2px; }
+  #insightSection .insights-tabs button { font-size:clamp(8px,2.4vw,11px); }
+}
+@media(prefers-reduced-motion:reduce){.insights-tabs::before,#insightScreen .insights-layer{transition:none;}}
+@media(hover:hover) { #insightSection .insights-tabs button[aria-selected="false"]:hover,#insightSection .insights-play:hover { background:#d8dfd9; color:#14201b; } }
+#insightSection .insight-controls button:focus-visible { outline:2px solid #286b5e; outline-offset:-3px; }
+
+/* Remove the one-pixel gradient rim around the Insights product frame. */
+#insightSection .h10__shot .frame { padding:0; background:transparent; box-shadow:none; }
+
+/* The captions share one box. Each tab advances it through the available vertical space. */
+#insightLine {
+  position:absolute; z-index:8;
+  --callout-step:0;
+  top:calc(9% + var(--callout-step) * 28.3333%);
+  /* Let most of the card sit past the frame, up to the viewport gutter. */
+  right:max(-27ch, calc(50% - 50vw + 8px));
+  transform:translateY(calc(var(--callout-step) * -33.3333%));
+  width:min(30ch,41.4%); margin:0; padding:13.8px 17.25px 15.525px;
+  background:transparent; color:#081112; text-align:left;
+  border:0; border-radius:0; box-shadow:none;
+  font:400 clamp(13.8px,.98325vw,15.525px)/1.4 var(--sans);
+  visibility:hidden; opacity:0; translate:0 9px; pointer-events:none;
+  transition:opacity 180ms ease-in, translate 180ms ease-in, visibility 0s 180ms;
+}
+#insightLine::before {
+  /* One pane includes the pointer so the frost is continuous at its base. */
+  --tip:.68em;
+  content:""; position:absolute; z-index:-1; inset:0 0 0 calc(-1 * var(--tip));
+  background:
+    linear-gradient(95deg, transparent 8%, rgb(255 255 255 / 86%) 25%, transparent 61%) top / 100% 1px no-repeat,
+    linear-gradient(275deg, transparent 2%, rgb(255 255 255 / 71%) 18%, transparent 48%) bottom / 100% 1px no-repeat,
+    linear-gradient(125deg, transparent 15%, rgb(255 255 255 / 17%) 24%, rgb(255 255 255 / 5%) 36%, transparent 43%),
+    radial-gradient(ellipse at 5% -18%, rgb(255 246 220 / 77%), transparent 48%),
+    linear-gradient(117deg, rgb(255 255 255 / 81%) 6%, rgb(254 254 252 / 75%) 45%, rgb(251 251 250 / 78%));
+  -webkit-backdrop-filter:blur(8px) saturate(1.45);
+  backdrop-filter:blur(8px) saturate(1.45);
+  clip-path:polygon(var(--tip) 0, 100% 0, 100% 100%, var(--tip) 100%,
+    var(--tip) calc(50% + .625em), 0 50%, var(--tip) calc(50% - .625em));
+}
+#insightLine.is-open {
+  visibility:visible; opacity:1; translate:0 0;
+  transition:opacity 420ms ease-out 60ms, translate 500ms cubic-bezier(.2,.8,.2,1) 60ms, visibility 0s,
+             top 540ms cubic-bezier(.22,.75,.22,1), transform 540ms cubic-bezier(.22,.75,.22,1);
+}
+#insightLine > span {
+  align-self:center; translate:0 0;
+  transition:opacity 280ms ease-out 100ms, translate 360ms cubic-bezier(.2,.8,.2,1) 100ms;
+}
+#insightLine > [aria-hidden="true"] {
+  translate:0 3px; transition:opacity 100ms ease-in, translate 100ms ease-in;
+}
+@media(prefers-reduced-motion:reduce) {
+  #insightScreen, #insightLine, #insightLine.is-open, #insightLine > span { transition:none; translate:none; }
+}
+#insightLine strong {
+  display:flex; align-items:center; gap:5.75px; margin-bottom:5.175px; font:600 10.35px/1.2 var(--mono);
+  text-transform:uppercase; letter-spacing:.1em; color:inherit;
+}
+#insightLine strong::before {
+  content:var(--icon) / ""; flex:0 0 15px; text-align:center;
+  font:400 15px/1 AppIcons1822; letter-spacing:0;
+}
+#insightLine strong[data-film="summary"] { --icon:"\e803"; }
+@media(min-width:701px) and (max-width:900px) and (min-height:521px) {
+  #insightLine { width:min(27ch,41.4%); }
+}
+@media(max-width:700px) {
+  #insightSection .h10__calwrap { padding-inline:12px; }
+  #insightLine { right:-16px; width:min(54.05%,21ch); padding:8.625px 10.35px; font-size:13.8px; }
+}
+@media(max-width:360px) {
+  #insightLine { width:73.6%; top:calc(var(--callout-step) * 33.3333%); }
+}
+@media(min-width:701px) and (max-height:520px) {
+  #insightLine { right:calc(-1 * clamp(16px,3vw,40px) - 4px); width:min(25ch,63.25%); padding:8.625px 10.35px; font-size:13.8px; }
+}

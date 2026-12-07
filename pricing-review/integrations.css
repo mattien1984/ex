@@ -1,0 +1,149 @@
+/* The three demos share the check-in cards’ silver highlight and softly shaded base. */
+#streams .integration-demo,
+#how[data-option="4"] .cx-checkin-window {
+  background:
+    radial-gradient(ellipse 135% 90% at var(--sheen-x,50%) -12%,
+      var(--sheen) 6%, var(--silver) 49%, transparent 100%),
+    linear-gradient(155deg,var(--tint),var(--slate) 70%,#a6b5b6);
+}
+.calendar-demo,
+#how[data-option="4"] .cx-checkins > li:nth-child(1) {
+  --sheen-x:24%; --sheen:#f8fbf9; --silver:#e1ede7; --tint:#cedfd8; --slate:#adc6bf;
+}
+.wearable-demo,
+#how[data-option="4"] .cx-checkins > li:nth-child(2) {
+  --sheen-x:58%; --sheen:#f6fafc; --silver:#e0ebef; --tint:#d2e0e6; --slate:#b0c4cd;
+}
+.ai-connections,
+#how[data-option="4"] .cx-checkins > li:nth-child(3) {
+  --sheen-x:12%; --sheen:#f9f8f1; --silver:#e9ebe1; --tint:#d8e0d6; --slate:#b8c9c0;
+}
+#streams .integration-demo::before,
+#how[data-option="4"] .cx-checkin-window::before {
+  background:radial-gradient(ellipse 66% 63% at 50% 52%,
+    rgb(255 255 255 / 62%), rgb(255 255 255 / 30%) 55%, transparent 100%);
+}
+/* Keep the Existence grid behind all three demos in every background option. */
+#streams .integration-demo > ex-grid[static],
+#how[data-option="4"] .cx-checkin-window > ex-grid[static] {
+  filter:var(--grid-filter, invert(1));
+  mix-blend-mode:var(--grid-blend, multiply);
+  opacity:var(--grid-opacity, .23);
+}
+.light-sections .ai-connections { position:relative; padding:0; }
+.ai-exchange {position:relative;width:88%;margin-inline:auto;aspect-ratio:2/1;}
+.ai-traces {position:absolute;inset:0;width:100%;height:100%;}
+.calendar-join, .ai-traces {
+ stroke:rgb(24 54 55 / 58%);
+ stroke-width:1px;
+}
+.calendar-join > path:not(.calendar-signal), .ai-traces > path {
+ vector-effect:non-scaling-stroke;
+}
+.ai-pulse {
+ opacity:0; stroke:#fff9eb; stroke-width:3; stroke-linecap:round;
+ stroke-dasharray:0 120; filter:drop-shadow(0 0 1.5px rgb(255 229 170 / 80%));
+}
+.existence-node svg {display:block;width:66%;height:auto;}
+.provider-node {position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);color:#fff;}
+.provider-node i {display:grid;place-items:center;width:13cqw;aspect-ratio:1;border-radius:28%;background:#faf7f0;border:1px solid #fbf8e4bf;box-shadow:0 7px 12px #14201929;}
+.provider-node img {width:54%;height:auto;}
+.claude-node {left:23%;top:24%;}
+.claude-node img {filter:invert(51%) sepia(76%) saturate(377%) hue-rotate(331deg);}
+.existence-node {left:76%;top:50%;}
+.existence-node i {
+ position:relative;
+ isolation:isolate;
+ width:18cqw;
+ border:0;
+ border-radius:34%;
+ background:conic-gradient(from 315deg,
+   #8b8b8b, #626262 30deg, #4b4b4b 45deg, #212121 75deg, #1d1d1d 95deg 120deg,
+   #282828 135deg, #515151 165deg, #5b5b5b 180deg, #353535 210deg,
+   #1d1d1d 240deg 270deg, #434343 315deg, #797979 345deg, #8b8b8b);
+ box-shadow:0 2.57cqw 12.86cqw rgb(0 0 0 / 35%);
+}
+.existence-node i::before {
+ content:"";
+ position:absolute;
+ inset:max(.65px, .6%);
+ z-index:-1;
+ border-radius:inherit;
+ background:#000;
+}
+.existence-node img {width:66%;}
+.openai-node {left:23%;top:76%;}
+
+#streams :is(.integration-card, .integration-demo, .calendar-sources span, .calendar-day, .wearable-sheet, .provider-node i) {
+  border-radius: 0;
+}
+
+#streams .calendar-sources span { background:#fff; color:#000; border:0; }
+#streams .calendar-sources .send-ring { display:none; }
+#streams .calendar-day { border:0; box-shadow:none; }
+#streams .calendar-day-head { color:#e3e7e4; }
+#streams .merge-date { color:#cbd3d0; }
+#streams .calendar-hour[data-source="personal"] span { background:#2e6e66; }
+#streams .calendar-hour[data-source="work"] span { background:#236977; }
+
+/* Both teal-and-amber options use the same artwork and grid. */
+#streams:is([data-background="1"], [data-background="4"]) .calendar-demo {
+  --card-image:url("assets/card-backgrounds/teal-amber-1.jpg");
+}
+#streams:is([data-background="1"], [data-background="4"]) .wearable-demo {
+  --card-image:url("assets/card-backgrounds/teal-amber-2.jpg");
+}
+#streams:is([data-background="1"], [data-background="4"]) .ai-connections {
+  --card-image:url("assets/card-backgrounds/teal-amber-3.jpg");
+}
+#streams:is([data-background="1"], [data-background="4"]) .integration-demo {
+  --grid-filter:none;
+  --grid-blend:screen;
+  --grid-opacity:.19;
+  background:#102521 var(--card-image) center / cover no-repeat;
+}
+#streams:is([data-background="1"], [data-background="4"]) .integration-demo::before {
+  background:rgb(5 8 9 / 24%);
+}
+#streams:is([data-background="1"], [data-background="4"]) :is(.calendar-join, .ai-traces) {
+  stroke:rgb(255 255 255 / 66%);
+}
+
+#streams:is([data-background="4"], [data-background="5"]) .integration-card {
+  background:
+    radial-gradient(ellipse 90% 32% at 0% 106%, rgb(255 255 255 / 9%), transparent 78%),
+    linear-gradient(135deg, #101112 30%, #252729 100%);
+}
+#streams:is([data-background="4"], [data-background="5"]) .integration-copy :is(h3, p) {
+  color:#fff;
+}
+
+/* A cool slate field with diffuse light centered on the product UI. */
+#streams[data-background="3"] .integration-demo {
+  --grid-opacity:.15;
+  background:linear-gradient(140deg, #c2cfd6 0%, #a5b6c1 48%, #738897 100%);
+}
+#streams[data-background="3"] .integration-demo::before {
+  background:radial-gradient(ellipse 65% 58% at 49% var(--fog-y, 50%),
+    rgb(251 254 255 / 93%) 0%, rgb(238 246 249 / 76%) 35%,
+    rgb(225 236 242 / 27%) 66%, transparent 100%);
+}
+#streams[data-background="3"] .calendar-demo { --fog-y:60%; }
+#streams[data-background="3"] :is(.calendar-day, .wearable-sheet) {
+  box-shadow:0 4px 14px rgb(30 49 64 / 14%);
+}
+
+/* Match the check-in window stroke without changing the size of the artwork. */
+#testimonials .voices figure,
+#streams[data-background="4"] .integration-card { position:relative; isolation:isolate; }
+#testimonials[data-option="2"] .voices figure::after,
+#streams[data-background="1"] .integration-demo::after,
+#streams[data-background="4"] .integration-card::after {
+  content:""; position:absolute; inset:0; z-index:5;
+  border:1px solid #ffffff27; pointer-events:none;
+}
+#testimonials[data-option="2"] .voices figure::after,
+#streams[data-background="1"] .integration-demo::after {
+  border-bottom:0;
+  mask-image:linear-gradient(to bottom,black 55%,transparent 94%);
+}
