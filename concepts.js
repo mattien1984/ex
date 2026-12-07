@@ -3,6 +3,45 @@
   const review = document.querySelector('#cx-layout');
   const existing = document.querySelector('#how');
   if (!review && !existing) return;
+  function addSectionOptions(section, param, label, names, alignOnChange = false) {
+    const chooser = document.createElement('div');
+    chooser.className = 'cx-layout-options';
+    chooser.setAttribute('role', 'group');
+    chooser.setAttribute('aria-label', label);
+    chooser.hidden = true;
+    const buttons = names.map((name, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = index + 1;
+      button.title = name;
+      button.setAttribute('aria-label', name);
+      button.setAttribute('aria-controls', section.id);
+      button.addEventListener('click', () => {
+        const url = new URL(location.href);
+        if (index === 0) url.searchParams.delete(param);
+        else url.searchParams.set(param, String(index + 1));
+        history.replaceState(history.state, '', url);
+        sync();
+        if (alignOnChange) section.scrollIntoView({block:'start', behavior:'instant'});
+      });
+      chooser.append(button);
+      return button;
+    });
+    function sync() {
+      const value = Number(new URLSearchParams(location.search).get(param));
+      const option = Number.isInteger(value) && value >= 1 && value <= names.length ? value : 1;
+      section.dataset.option = option;
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i + 1 === option)));
+    }
+    sync();
+    window.addEventListener('popstate', sync);
+    document.body.append(chooser);
+    new IntersectionObserver(([entry]) => { chooser.hidden = !entry.isIntersecting; },
+      {rootMargin:'-24% 0px -24% 0px'}).observe(section);
+  }
+  const testimonials = document.getElementById('testimonials');
+  if (testimonials) addSectionOptions(testimonials, 'testimonials', 'Testimonial style', ['Original testimonials', 'Black with silver highlights']);
+
   const options = ['sequence', 'ledger', 'orbit'];
   const requested = new URLSearchParams(location.search).get('layout');
   const layout = options.includes(requested) ? requested : (review ? 'sequence' : 'cards');
@@ -69,41 +108,7 @@
         if (i) title.append(' ');
         title.append(part);
       });
-      const chooser = document.createElement('div');
-      chooser.className = 'cx-layout-options';
-      chooser.setAttribute('role', 'group');
-      chooser.setAttribute('aria-label', 'How it works layout');
-      chooser.hidden = true;
-      const choices = [1, 2, 3, 4].map(number => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.textContent = number;
-        button.disabled = number > 3;
-        const label = 'Layout ' + number + (button.disabled ? ' (reserved)' : '');
-        button.setAttribute('aria-label', label);
-        button.title = label;
-        button.addEventListener('click', () => {
-          applyOption(number);
-          const url = new URL(location.href);
-          if (number === 1) url.searchParams.delete('how');
-          else url.searchParams.set('how', number);
-          history.replaceState(history.state, '', url);
-          target.scrollIntoView({block:'start', behavior:'instant'});
-        });
-        chooser.append(button);
-        return button;
-      });
-      function applyOption(number) {
-        target.dataset.option = number;
-        choices.forEach((button, i) => {
-          if (!button.disabled) button.setAttribute('aria-pressed', String(i + 1 === number));
-        });
-      }
-      const requested = Number(new URLSearchParams(location.search).get('how'));
-      applyOption(choices.some((button, i) => !button.disabled && i + 1 === requested) ? requested : 1);
-      document.body.append(chooser);
-      new IntersectionObserver(([entry]) => { chooser.hidden = !entry.isIntersecting; },
-        {rootMargin:'-24% 0px -24% 0px'}).observe(target);
+      addSectionOptions(target, 'how', 'How it works layout', ['Layout 1', 'Layout 2', 'Layout 3', 'Layout 4'], true);
     }
     const demo = document.createElement('script');
     demo.src = 'assets/feat/checkins.bundle.js';

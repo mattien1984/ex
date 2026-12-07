@@ -431,10 +431,10 @@ main{position:relative;z-index:1}
 <link rel="stylesheet" href="assets/feat/home-story.css">
 <link rel="stylesheet" href="assets/feat/hero-b.css">
 <script src="site/chrome.js?centered=2" data-sibling-preview="https://mattien1984.github.io/existence-homepage-product-update-2/full-site/"></script>
-<link rel="stylesheet" href="integrations.css?review=silver-charcoal">
+<link rel="stylesheet" href="integrations.css?review=card-strokes">
 <link rel="stylesheet" href="motion.css?review=2">
 <link rel="stylesheet" href="insights.css?review=5">
-<link rel="stylesheet" href="concepts.css?review=eyebrows">
+<link rel="stylesheet" href="concepts.css?review=testimonials-original-first">
 <style>
 /* One field spans the full scroll story. The color peaks sit near the sections
    they introduce, and their falloffs continue through the next section. */
@@ -592,7 +592,7 @@ main{position:relative;z-index:1}
 }
 #how .cx-checkin-copy p { margin-top:7px; line-height:1.36; }
 #heroCopy p, #heroCopy .hero__rate, .centered-intro p,
-.home-ending .close p, #how:is([data-option="2"], [data-option="3"]) .cx-checkin-copy p {
+.home-ending .close p, #how:is([data-option="3"], [data-option="4"]) .cx-checkin-copy p {
   color:var(--ember-muted);
 }
 #how .cx-more { color:var(--ember-type); }
@@ -796,7 +796,7 @@ main{position:relative;z-index:1}
     <a class="more" data-go="streams" href="../existence-streams/streams-site.html">Explore integrations <i class="link-arrow" aria-hidden="true">↗</i></a>
     <div class="section-signup"><a class="btn btn--primary" data-go="pricing" href="../existence-pricing/pricing-site.html">Try it free</a></div>
   </section>
-  <section class="members">
+  <section class="members" id="testimonials" data-option="1">
     <h2>What happens when you see<br> your time differently.</h2>
     <div class="voices">
       <figure><blockquote>“Existence helped me follow through on being the husband I already wanted to be.”</blockquote><figcaption><img src="assets/feat/reviewer-treston.webp" alt="" width="48" height="48" loading="lazy"><span><strong>Treston.S</strong><small>Co-founder, Alderfold Studio</small><small class="attribution-note">Placeholder attribution</small></span></figcaption></figure>
@@ -841,7 +841,13 @@ main{position:relative;z-index:1}
 </main>
 
 <div class="cx-layout-options homepage-version" hidden>
-  <button type="button" aria-controls="top"></button>
+  <button type="button" aria-controls="top" aria-label="Show section eyebrows">
+    <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M2.5 12.6c2.9-4.1 7.6-6.1 11.2-5.9 2.8.2 5.3 1.8 8 4.6-3.3-1.8-5.7-2.5-8-2.4-3.4.2-6.2 2-9.3 4.5-.8.7-1.6.3-1.9-.8Z"/>
+      <path fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" d="M5 16.4c4.4-4 9.7-5 14.1-2.7"/>
+      <path class="eyebrow-slash" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m3.5 3.5 17 17"/>
+    </svg>
+  </button>
 </div>
 <script>
 (() => {
@@ -850,9 +856,8 @@ main{position:relative;z-index:1}
   function syncVersion() {
     const hidden = new URLSearchParams(location.search).get('eyebrows') === 'off';
     document.documentElement.dataset.eyebrows = hidden ? 'off' : 'on';
-    button.textContent = hidden ? '1' : '2';
-    button.title = hidden ? 'Version 1: show section eyebrows' : 'Version 2: hide section eyebrows';
-    button.setAttribute('aria-label', button.title);
+    button.setAttribute('aria-pressed', String(!hidden));
+    button.title = hidden ? 'Show section eyebrows' : 'Hide section eyebrows';
   }
   button.addEventListener('click', () => {
     const url = new URL(location.href);
@@ -872,7 +877,7 @@ main{position:relative;z-index:1}
 <script src="motion.js?review=2"></script>
 <script src="insights.js?review=2"></script>
 <script src="assets/feat/home-story.js?review=2"></script>
-<script src="concepts.js?review=spread"></script>
+<script src="concepts.js?review=testimonials-original-first"></script>
 <script src="integrations.js?review=silver-charcoal"></script>
 </body>
 </html>
