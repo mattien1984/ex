@@ -13,7 +13,7 @@
       description: 'The Add Time Block panel places Trail Run — Lands End on Wednesday from 10:45 AM to 12:15 PM, before lunch.'
     },
     {
-      name: 'Check in as you live it.',
+      name: 'Check in as you<br>live it.',
       body: 'Update your Time Blocks to reflect what happened, how it felt, and what it meant.',
       description: 'Catch-Up records 8.9 for energy and saves the reflection “Cold air. Clear head.” on the run.'
     },
