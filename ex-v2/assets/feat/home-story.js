@@ -16,8 +16,6 @@
   }
 
   all('[data-go]').forEach(link => { link.href = window.ExSite.pages[link.dataset.go]; });
-  const signup = $('ex-nav').shadowRoot?.querySelector('.btn--primary');
-  if (signup) signup.textContent = 'Try it free';
   all('#heroCopy .hin0').forEach((el,i) => {
     el.style.setProperty('--in-d', (i * 105) + 'ms');
     el.classList.replace('hin0','hin');
