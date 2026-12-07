@@ -211,6 +211,12 @@
   position:fixed; z-index:30; inset:50% 0 auto auto; transform:translateY(-50%);
   display:grid; background:rgb(8 15 15 / 82%); border:1px solid #ffffff20; border-right:0;
 }
+.cx-layout-options.homepage-version {
+  top:auto; bottom:max(12px, env(safe-area-inset-bottom)); transform:none;
+}
+.homepage-version button { min-width:32px; min-height:36px; }
+html[data-eyebrows="off"] #top .lab { display:none; }
+html[data-eyebrows="off"] #top .lab + h2 { margin-top:0; }
 .cx-layout-options[hidden] { display:none; }
 .cx-layout-options button {
   appearance:none; background:none; color:#ffffffa8; padding:0; border:0;
@@ -248,7 +254,7 @@
   align-items:center; column-gap:7%; background:transparent;
 }
 #how[data-option="3"] .cx-checkin-window {
-  aspect-ratio:10 / 7; border-radius:6.5% / 9.3%;
+  aspect-ratio:10 / 7; border-radius:0;
 }
 #how[data-option="3"] .cx-checkin-window::before {
   content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
@@ -256,14 +262,14 @@
 /* Each live demo has its own crop within the same 480 × 336 design space. */
 #how[data-option="3"] .ck-calendar {
   top:32px; left:63px; scale:.78; transform-origin:top left;
-  border-radius:64px 0 0; box-shadow:none;
+  border-radius:0; box-shadow:none;
 }
 #how[data-option="3"] .ck-account { inset:21px 33px auto; height:285px; }
 #how[data-option="3"] .ck-date { font-size:23px; margin-bottom:10px; }
 #how[data-option="3"] .ck-catch-list { mask-image:none; }
 #how[data-option="3"] .ck-catch-list > div { scale:.94; transform-origin:top left; }
 #how[data-option="3"] .ck-ai {
-  top:29px; height:320px; transform:translateX(-50%); border-radius:27px 27px 0 0;
+  top:29px; height:320px; transform:translateX(-50%); border-radius:0;
 }
 #how[data-option="3"] .ck-chat header { height:32px; }
 #how[data-option="3"] .ck-chat > small { margin:0 0 6px; }
