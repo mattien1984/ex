@@ -78,11 +78,10 @@ html.xn-locked,html.xn-locked body{overflow:hidden!important}
   .xn-menu.is-open .xn-menu__item,.xn-menu.is-open .xn-menu__ctas,.wrapper > #topnav.topnav,.faq-srchbar,.faq-toc__nav{transition:none!important}
 }
 
-/* The live footer sits over the lower rows of the closing photo grid. */
 .site-footer {
   position:relative; z-index:2; display:flex; align-items:flex-start; justify-content:space-between;
   flex-wrap:wrap; gap:18px; padding:clamp(45px,4vw,72px) clamp(20px,3vw,64px);
-  color:white; background:linear-gradient(#000a,#000b),url('footer-mosaic.webp') center 66% / cover;
+  color:white; background-color:#000;
   font:400 14px/1.43 XNSans,sans-serif; text-align:left;
 }
 .site-footer small {font:400 12px/1.5 XNSans,sans-serif; text-transform:uppercase;}
