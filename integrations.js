@@ -100,7 +100,7 @@
   picker.setAttribute('role', 'group');
   picker.setAttribute('aria-label', 'Integrations backgrounds');
 
-  const choices = ['Teal and amber', 'Silver glow', 'Lighter Slate & Fog', 'Charcoal glow'];
+  const choices = ['Teal and amber', 'Silver glow', 'Lighter Slate & Fog', 'Charcoal glow', 'Silver and charcoal'];
   choices.forEach((label, i) => {
     const button = document.createElement('button');
     const value = String(i + 1);

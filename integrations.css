@@ -109,12 +109,12 @@
   stroke:rgb(255 255 255 / 66%);
 }
 
-#streams[data-background="4"] .integration-card {
+#streams:is([data-background="4"], [data-background="5"]) .integration-card {
   background:
     radial-gradient(ellipse 90% 32% at 0% 106%, rgb(255 255 255 / 9%), transparent 78%),
     linear-gradient(135deg, #101112 30%, #252729 100%);
 }
-#streams[data-background="4"] .integration-copy :is(h3, p) {
+#streams:is([data-background="4"], [data-background="5"]) .integration-copy :is(h3, p) {
   color:#fff;
 }
 
