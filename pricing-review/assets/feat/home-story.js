@@ -29,7 +29,7 @@
   const block = visuals.v10block(stage, {origin:hero.origin, center, linearTravel:true, completedFlight:true});
   const lower = visuals.v10hero($('#lowerCal'), {trailRun:true});
   lower.fill(1);
-  $('#lowerCal').setAttribute('aria-label', 'The same October week, with the Lands End trail run on Wednesday.');
+  $('#lowerCal').setAttribute('aria-label', 'The same December week, with the Lands End trail run on Wednesday.');
   const slots = all('.slot');
   // The traveling block occupies the Media slot. Only its three siblings need a separate view.
   const mediaMini = slots[3].firstElementChild;
@@ -63,7 +63,7 @@
     }).observe(closingGrid);
   }
   const screen = $('#insightScreen'), rail = $('.insight-controls');
-  const calendarControls = rail;
+  const insightIntro = insights.querySelector('p');
   lowerSection.querySelector('.h10__shot').prepend(rail);
   reveal(rail, 0);
   const carousel = window.ExistenceInsights({screen,rail,line:$('#insightLine'),visuals,reduced});
@@ -198,20 +198,6 @@
       hero.closeDrawer(position);
     }
     const dock = handoff?.dock ?? ramp(travel, 0, .79);
-    // AI Summary replaces the calendar content inside the same product frame.
-    const blend = ramp(travel, .835, .96);
-    if (blend !== lastBlend) {
-      screen.style.opacity = blend;
-      if (blend === 0) carousel.reset();
-      lastBlend = blend;
-    }
-    // Let the product view settle before its caption enters. Leave a small
-    // buffer on reverse scroll so a trackpad nudge cannot restart the entrance.
-    const showInsights = insightsOpen ? travel > .925 : travel >= .96;
-    if (insightsOpen !== showInsights) {
-      insightsOpen = showInsights;
-      carousel.reveal(showInsights);
-    }
     const progress = leaving ? lift : 1-dock;
     const origin = leaving ? hero.origin : lower.origin;
     if (!fanAnimations.length) {
@@ -253,9 +239,8 @@
     dimensions.style.visibility = 'visible';
     dimensions.inert = fan < .95;
     dimensions.querySelector('header').style.opacity = ramp(fan,.70,.96);
-    const insightVisibility = ramp(position,1.72,1.93);
+    const insightVisibility = ramp(position,1.72,1.86);
     reveal(insights,insightVisibility);
-    if (calendarControls) reveal(calendarControls,insightVisibility);
     slots.forEach((slot,i) => {
       captions[i].style.opacity = ramp(fan,.72,1);
     });
@@ -269,9 +254,25 @@
         detailing = false;
       }
     }
-    const inInsights = insightsOpen && lowerSection.getBoundingClientRect().bottom > innerHeight * .3;
-    carousel.setActive(inInsights);
+  }
 
+  function updateInsights(landing) {
+    const shift = ramp(landing,.14,.70);
+    lowerSection.style.setProperty('--insight-shift', shift);
+    reveal(insightIntro, reduced.matches ? 1 : 1-ramp(landing,.14,.49));
+    reveal(rail, ramp(landing,.42,.72));
+    const blend = ramp(landing,.76,.98);
+    if (blend !== lastBlend) {
+      screen.style.opacity = blend;
+      if (blend === 0 && lastBlend > 0) carousel.reset();
+      lastBlend = blend;
+    }
+    const open = landing >= (insightsOpen ? .92 : .98);
+    if (insightsOpen !== open) {
+      insightsOpen = open;
+      carousel.reveal(open);
+    }
+    carousel.setActive(open && lowerSection.getBoundingClientRect().bottom > innerHeight * .3);
   }
   const backdrop = $('#block-backdrop'), pageGrid = $('#top > ex-grid');
   let backdropOpacity = -1;
@@ -306,12 +307,10 @@
       fan = Math.min(clamp((phase-fanStops[0])/(fanStops[1]-fanStops[0])),
         clamp((fanStops[3]-phase)/(fanStops[3]-fanStops[2])));
     }
-    if (!force && previous === 2 && position === 2) {
-      // Below the landing, only playback visibility can change with scrolling.
-      carousel.setActive(lowerSection.getBoundingClientRect().bottom > innerHeight * .3);
-    } else {
-      draw();
-    }
+    if (force || previous !== 2 || position !== 2) draw();
+    const landing = reduced.matches ? Number(position === 2) :
+      clamp((y-second) / Math.max(1, innerHeight * .68));
+    updateInsights(landing);
     if (target > .025 && !hero.over) schedule();
   }
   function schedule() {

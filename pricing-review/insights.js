@@ -1,12 +1,14 @@
-/* The four views share the October 18–24 example week. */
+/* The four views share the December 6–12 example week. */
 window.ExistenceInsights = function ({screen, rail, line, reduced}) {
   const playbackRate = 2;
-  const summaryHold = 4000, summaryScroll = 60000;
+  const summaryHold = 250 * playbackRate;
+  const summaryScroll = 3200 * playbackRate;
+  const summaryEndHold = 1500 * playbackRate;
   const records = [
-    {name:'AI Summary', film:'summary', duration:summaryHold+summaryScroll+10000, headline:'See what your time reveals.', line:'Discover patterns and connections you might never see on your own.'},
+    {name:'Summary', film:'summary', duration:summaryHold+summaryScroll+summaryEndHold, line:'Uncover patterns, connections, and opportunities within your time that you might never see on your own.'},
     {name:'Alignment', film:'dx-alignment', media:'dx-alignment-patterns', entry:'dx-alignment-patterns-entry', still:'dx-alignment-patterns-still', start:0, duration:7500, line:'Set weekly time goals for Work, Life, Health, and Sleep. See how closely your actual time matches.'},
     {name:'Energy', film:'dx-energy', media:'dx-energy-patterns', entry:'dx-energy-patterns-entry', still:'dx-energy-patterns-still', start:0, duration:7500, line:'Discover the activities, people, and places connected to your highest and lowest energy.'},
-    {name:'Time', film:'dx-time', entry:'dx-time-entry', start:.6, end:4.8, still:'dx-time-open', duration:6200, line:'See exactly where your time goes, across every aspect of your life.'},
+    {name:'Time', film:'dx-time', entry:'dx-time-entry', start:.6, end:4.8, still:'dx-time-open', duration:6200, line:'See how your time is distributed across every part of your life.'},
   ];
   const tabs = document.createElement('div');
   tabs.className = 'insights-tabs';
@@ -26,7 +28,7 @@ window.ExistenceInsights = function ({screen, rail, line, reduced}) {
   screen.setAttribute('aria-describedby',line.id);
   let selected = 0, elapsed = 0, last = 0, frame = 0, active = false;
   let paused = reduced.matches;
-  const asset = name => 'assets/v10/'+name;
+  const asset = name => 'assets/v10/'+name+'?week=2026-12-06';
 
   records.forEach((record, index) => {
     const button = document.createElement('button');
@@ -43,11 +45,6 @@ window.ExistenceInsights = function ({screen, rail, line, reduced}) {
     label.textContent = record.name;
     label.dataset.film = record.film;
     description.append(label);
-    if (record.headline) {
-      const headline = document.createElement('b');
-      headline.textContent = record.headline;
-      description.append(headline, document.createElement('br'));
-    }
     description.append(record.line);
     record.description = description;
     line.append(description);
@@ -104,7 +101,7 @@ window.ExistenceInsights = function ({screen, rail, line, reduced}) {
 
   function loadVideo(record) {
     if (!record.video.hasAttribute('src')) {
-      record.video.src = asset((record.media || record.film)+'.mp4#t='+record.start);
+      record.video.src = asset((record.media || record.film)+'.mp4')+'#t='+record.start;
     }
   }
 

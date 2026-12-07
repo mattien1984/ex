@@ -38,7 +38,7 @@
      Then, with it locked in place, put in another smart prompt (you pick). Then execute on the calendar. then for the next one
      (Ask questions about your time.) Write: "Which activities gave me the most energy this month?""
        FeatVisuals.v9ai(root)     -> { goto(i), ENDS }
-   The persona is the other pages': Alex Mercer, the clone's world alex-orientation, the week of October 18 to 24, 2026 (all
+   The persona is the other pages': Alex Mercer, the clone's world alex-orientation, the week of December 6 to 12, 2026 (all
    of it past: no date on the page is ahead of today). */
 (() => {
   const FV = (window.FeatVisuals = window.FeatVisuals || {}), KIT = FV.__kit;
@@ -73,7 +73,7 @@
     // the top bar
     const btn = (x, w, css = '') => add(app, 'v5-a', `left:${U(x)};top:${U(16)};width:${U(w)};height:${U(40)};background:${TILE};display:flex;align-items:center;justify-content:center;${css}`);
     const month = add(app, 'v5-a v5-m', `left:${U(88)};top:${U(16)};width:${U(134)};height:${U(40)};display:flex;align-items:center;padding-left:${U(16)};${lab}`);
-    add(month, '', `transform:translateY(${U(-1.2)})`, 'OCT 2026'); icon(month, '\ue809', 20, '#fff', `margin-left:${U(8)};transform:translateY(${U(-1.5)})`);
+    add(month, '', `transform:translateY(${U(-1.2)})`, 'DEC 2026'); icon(month, '\ue809', 20, '#fff', `margin-left:${U(8)};transform:translateY(${U(-1.5)})`);
     icon(btn(230, 40), '\ue80b', 20); icon(btn(271, 40), '\ue80d', 20);
     const today = btn(319, 92.8, `justify-content:flex-start;padding-left:${U(10.9)}`);
     add(today, 'v5-m', `${lab};transform:translateY(${U(-1.2)})`, 'TODAY');
@@ -99,7 +99,7 @@
   /* A TIME BLOCK'S VIEW at the app's own size: the kit's blockView (assets/feat/v5.js, put here by tools/v9/make_v9.py) with
      its panel 720 by 720 of the app's px, as the app opens it in a window tall enough, where the phone pages' card has the
      panel of a short window (520). Every measure in it is the app's (the clone's EventDetail and ViewMode2). */
-  const PV9 = 720, PS = CARD / PV9, DAY = 'Wednesday, Oct 21';
+  const PV9 = 720, PS = CARD / PV9, DAY = 'Wednesday, Dec 9';
   const eLabel = (v) => (v <= 0 ? '0' : v >= 10 ? '10' : (Math.round(v * 10) / 10).toFixed(1));
   const reflSize = (len) => 40 + (24 - 40) * clamp01(len / 250);   // a reflection's type by its length (the app's A.dzr)
   function blockView9(lay, b, o = {}) {
@@ -318,7 +318,7 @@
     [5, 420, 495, 'health', `Sunrise Walk ${D} Vineyard Loop`, 5.3, 'r', 'p-07', 1], [5, 495, 585, 'life', 'FaceTime with the Kids Before School', 6.1, 'r', 'p-12'], [5, 585, 675, 'work', `Offsite Breakfast ${D} Leadership Team`, 7.3, 'p', 'p-13'], [5, 675, 810, 'work', `Offsite ${D} 2027 Bets Readout`, 8.0, 'p', 'p-30'], [5, 810, 915, 'life', 'Drive Home from Sonoma', 6.4, 'r', 'p-36'],
     [6, 420, 510, 'life', 'Slow Coffee + Newsletter Catchup', 7.3, '', 'p-33'], [6, 510, 615, 'life', `Mia${Q}s Soccer Game ${D} Crissy Field`, 8.6, 'rp', 'p-08', 1], [6, 615, 690, 'life', `Theo${Q}s Playdate`, 8.1, 'p', 'p-18'], [6, 690, 780, 'life', 'Lunch with Priya', 7.8, 'p', 'p-14', 1], [6, 780, 900, 'life', 'Mission Bay Park with the Kids', 8.4, '', 'p-03'],
   ];
-  const DAYS7 = [['SUN', '18'], ['MON', '19'], ['TUE', '20'], ['WED', '21'], ['THU', '22'], ['FRI', '23'], ['SAT', '24']];
+  const DAYS7 = [['SUN', '6'], ['MON', '7'], ['TUE', '8'], ['WED', '9'], ['THU', '10'], ['FRI', '11'], ['SAT', '12']];
   const COLS = 7, ROWS = 5;
   /* THE BLOCK THAT COMES OUT of the week: the trail run at Lands End, the week's best hour (8.9 in the app; "an 8.9 trail run at
      Lands End" is the first thing its own Insights write-up names). MATT 11/24: "I want the time block that expands out to come
@@ -326,7 +326,7 @@
      example still." So it is Wednesday's, the middle day, at the middle of the hours shown (in the clone's world it is
      Saturday's). In the week it stands as planned: no reading, no marks, no photo yet. Its view then takes each of the four in
      turn. The reflection is the block's own in the clone's world; the hours lived are the app's count for that Wednesday. */
-  const RUN = { title: `Trail Run ${D} Lands End`, s: 645, e: 735, p: 'health', place: 'Lands End', acts: ['Workout'], hours: 'H///375081', day: 'Wednesday, Oct 21', energy: 8.9, say: 'Trail run at Lands End. Foggy and cold. Magic.' };
+  const RUN = { title: `Trail Run ${D} Lands End`, s: 645, e: 735, p: 'health', place: 'Lands End', acts: ['Workout'], hours: 'H///375081', day: 'Wednesday, Dec 9', energy: 8.9, say: 'Trail run at Lands End. Foggy and cold. Magic.' };
 
   // EventDetail.Edge and Corners, shared by the hero and the trail-run walkthrough.
   function drawDetailFrame(frame) {
@@ -612,7 +612,7 @@
     }));
     root.__v9 = out;   // (for the checks)
     root.setAttribute('role', 'img');
-    root.setAttribute('aria-label', `Thirty-five squares side by side, seven across and five down, each a moment of a life in a photo or a film: a slow morning, a long run, a picnic with friends, a desk, a family breakfast, a trail run. Scrolling, each square becomes a Time Block of the app${Q}s week, Sunday October 18 to Saturday October 24, as it was lived, some keeping their photo: a long run with Dana, deep work on the board deck, a picnic with the Wilsons, the leadership offsite in Sonoma. The app stands whole round them: its rail, its top bar, the days and the hours. Scrolling on, Wednesday${Q}s trail run at Lands End comes out of the middle of the week and opens into its own view, where it is given its structure, an energy rating of ${RUN.energy}, a reflection (${RUN.say}) and its photo and film.`);
+    root.setAttribute('aria-label', `Thirty-five squares side by side, seven across and five down, each a moment of a life in a photo or a film: a slow morning, a long run, a picnic with friends, a desk, a family breakfast, a trail run. Scrolling, each square becomes a Time Block of the app${Q}s week, Sunday December 6 to Saturday December 12, as it was lived, some keeping their photo: a long run with Dana, deep work on the board deck, a picnic with the Wilsons, the leadership offsite in Sonoma. The app stands whole round them: its rail, its top bar, the days and the hours. Scrolling on, Wednesday${Q}s trail run at Lands End comes out of the middle of the week and opens into its own view, where it is given its structure, an energy rating of ${RUN.energy}, a reflection (${RUN.say}) and its photo and film.`);
     return out;
   };
 
@@ -713,7 +713,7 @@
                       went; the pointer rests on Strategy (11 hours), and the app lights that activity's blocks in the week
        3  THE GRID    the weeks of a year, each with its photo, its average energy, its reflections and its media (a picture)
      goto(i) brings one up and plays it from its start; it rests on its last frame. */
-  const TI = [['ti-alignment', true, 'Time Alignment in the app: beside the week as it was lived, the Data Explorer on its Alignment tab, with an alignment score of 85, Intentional, over Intent vs. Creation for October 18 to 24.'],
+  const TI = [['ti-alignment', true, 'Time Alignment in the app: beside the week as it was lived, the Data Explorer on its Alignment tab, with an alignment score of 85, Intentional, over Intent vs. Creation for December 6 to 12.'],
     ['ti-energy', true, 'Energy in the app: the week on its Energy layer, each Time Block lit by how it felt, and beside it the Data Explorer on its Energy tab: an average of 7.1, 99% of the week rated, and the activities that gave the most energy, Strategy at 8.7 and Workout at 8.2.'],
     ['ti-time', true, 'Time in the app: the Data Explorer on its Time tab, with the four pillars as a wheel, 91.4% of the week accounted for, and its activities by hours. Strategy, 11 hours, is under the pointer, and its Time Blocks are lit in the week.'],
     ['ti-grid', false, 'The Existence Grid: the weeks of spring 2026 side by side, each with a photo from that week, its average energy, and its counts of reflections and media.']];
@@ -748,7 +748,7 @@
      the week's small buttons; taken by tools/v9/make_v9.py), here in a window 1360 of its px across: the week from 199, the
      Assistant's panel 459 wide docked 16 from the right under the top bar, and the seven days narrowed so that the last ends
      5px short of the panel, exactly as the app makes room for it (assistant/geometry, gridInset).
-     THE WEEK is October 18 to 24 seen from its Sunday morning: Monday to Saturday as they are planned (designed blocks: the
+     THE WEEK is December 6 to 12 seen from its Sunday morning: Monday to Saturday as they are planned (designed blocks: the
      pillar's future tint, 4px corners; the persona's own names, each long enough to stand whole in a column this narrow), and
      Sunday, today, empty.
      WHAT HAPPENS, in three parts (goto(0), goto(1), goto(2): the page calls each as its line of copy comes up; a part plays
@@ -942,7 +942,7 @@
       const {inner} = assistantPanel(panel, true);
       const thread = add(inner, 'run-preview-thread', '');
       const history = add(thread, 'run-history', '');
-      add(history, 'run-chat-stamp', '', 'Oct 21, 2026 At 8:00 AM');
+      add(history, 'run-chat-stamp', '', 'Dec 9, 2026 At 8:00 AM');
       const turn = (parent, question) => {
         const group = add(parent, 'run-chat-turn', '');
         add(group, 'run-chat-user', '', esc(question));
@@ -960,7 +960,7 @@
       const result = add(design.response, '', '');
       reply(result, 'I added a run at Lands End from <strong>10:45 to 11:45 AM</strong>. You\u2019ll be back before lunch.');
       const optimize = turn(history, 'When should I run again?');
-      const thursdayStamp = add(optimize.group, 'run-chat-stamp run-next-stamp', '', 'Oct 22, 2026 At 12:30 PM');
+      const thursdayStamp = add(optimize.group, 'run-chat-stamp run-next-stamp', '', 'Dec 10, 2026 At 12:30 PM');
       optimize.group.prepend(thursdayStamp);
       reply(optimize.response, 'You gave the Lands End run <strong>8.9 for energy</strong> and wrote \u201cFoggy and cold. Magic.\u201d I\u2019d go again <strong>Saturday, 3\u20134 PM</strong>, after Mission Bay Park.');
 
@@ -1125,7 +1125,7 @@
     const list = add(inner, 'v5-a', `left:0;top:${U(72)};width:100%;overflow:hidden;-webkit-mask-image:${MASK};mask-image:${MASK}`);
     const track = add(list, 'v5-a', `left:${U(24)};top:0;width:${U(COLP)};padding-top:${U(22.5)};display:flex;flex-direction:column;will-change:transform`);
     const TEXT = `font-size:${U(14.5)};line-height:${U(21)};color:#fff`;
-    const stamp = add(track, '', `text-align:center;font-size:${U(12.5)};line-height:${U(20)};color:${GREY2}`, 'Oct 18, 2026 at 8:15 AM');
+    const stamp = add(track, '', `text-align:center;font-size:${U(12.5)};line-height:${U(20)};color:${GREY2}`, 'Dec 6, 2026 at 8:15 AM');
     const bubble = (text, top) => add(track, '', `align-self:flex-end;max-width:${U(COLP * 0.75)};margin-top:${U(top)};border-radius:${U(24)} ${U(3)} ${U(24)} ${U(24)};border:1px solid #4a4a4a;background:linear-gradient(180deg,#2b2b2b,#202020);padding:${U(16)} ${U(24)};${TEXT};will-change:transform,opacity`, esc(text));
     const answer = (l) => { const e = add(track, '', `margin-top:${U(24)};padding-bottom:${U(8)};${TEXT}`); return { e, ps: l.map((t, i) => add(e, '', i ? `margin-top:${U(12)}` : '', esc(t))) }; };
     const b1 = bubble(SAY.u1, 15), a1 = answer(SAY.a1), b2 = bubble(SAY.u2, 16), a2 = answer(SAY.a2), b3 = bubble(SAY.u3, 16), a3 = answer(SAY.a3);

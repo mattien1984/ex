@@ -58,5 +58,14 @@
 
 /* Continue the existing sticky calendar after the handoff reaches its final frame. */
 @media (prefers-reduced-motion:no-preference) {
-  .week-track::after {content:""; grid-row:3; height:clamp(140px,32svh,330px); pointer-events:none;}
+  .week-track::after {content:""; grid-row:3; height:100svh; pointer-events:none;}
+  #insightSection .h10__shot {
+    --walkthrough-gap:calc(var(--rail-height) + var(--rail-gap));
+    --rail-lift:clamp(10px, 2svh, 20px);
+  }
+  #insightSection .h10__shot .frame {
+    translate:0 calc(-1 * var(--walkthrough-gap) + (var(--walkthrough-gap) - var(--rail-lift)) * var(--insight-shift,0));
+  }
+  #insightSection .insight-controls { translate:0 calc(-1 * var(--rail-lift)); }
 }
+#insightSection #insights p { max-width:58ch; margin-inline:auto; text-wrap:balance; }

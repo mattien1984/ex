@@ -448,7 +448,7 @@
 }
 @media(max-width:740px) {
   #how.cx-cards[data-option="1"] { overflow:clip; }
-  #how .cx-finishes { position:sticky; top:calc(50svh - 60px); transform:none; }
+  #how .cx-finishes { position:sticky; top:calc(50svh - 40px); transform:none; }
   #how[data-option="1"] .cx-inner { max-width:480px; }
   #how[data-option="1"] .cx-checkins { grid-template-columns:1fr; gap:32px; }
   #how[data-option="1"] .cx-heading h2 { font-size:clamp(33px,7.8vw,44px); }

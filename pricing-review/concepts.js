@@ -8,23 +8,23 @@
   const links = section.querySelectorAll('[data-go]');
   const steps = [
     {
-      name: 'Design',
-      body: 'Design your time around the person you want to be, with AI to help you build your plan.',
+      name: 'Design your day.',
+      body: 'Use AI to help build your day around the person you want to be.',
       description: 'The Add Time Block panel places Trail Run — Lands End on Wednesday from 10:45 AM to 12:15 PM, before lunch.'
     },
     {
-      name: 'Account',
-      body: 'Update your Time Blocks as you go. AI helps capture what happened and how it felt.',
+      name: 'Check in as you live it.',
+      body: 'Update your Time Blocks to reflect what happened, how it felt, and what it meant.',
       description: 'Catch-Up records 8.9 for energy and saves the reflection “Cold air. Clear head.” on the run.'
     },
     {
-      name: 'Optimize',
-      body: 'Review your insights and use what you learn to design a more intentional week ahead.',
+      name: 'Reflect on what you created.',
+      body: 'Use your insights to make small adjustments to your next design.',
       description: 'The Assistant uses the 8.9 rating to suggest another trail run on Saturday from 3–4 PM and asks whether to add the Time Block.'
     }
   ];
 
-  const finishes = [['inverse', 'Charcoal and silver'], ['charcoal', 'Charcoal'], ['photo', 'Lifestyle photos']];
+  const finishes = [['inverse', 'Charcoal and silver'], ['photo', 'Lifestyle photos']];
   section.className = 'cx-story cx-cards';
   section.dataset.option = '1';
   section.dataset.finish = finishes[0][0];
@@ -56,6 +56,6 @@
   }
 
   const demo = document.createElement('script');
-  demo.src = 'assets/feat/checkins.bundle.js';
+  demo.src = 'assets/feat/checkins.bundle.js?review=december';
   document.head.append(demo);
 })();

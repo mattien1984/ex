@@ -18,7 +18,7 @@
        FeatVisuals.v10hero(root)    -> { fill(m), dx(i) }               the app whole, its week filling as the page is scrolled; then the Data Explorer
        FeatVisuals.v10block(root)   -> { ready, scrub(f), step(i), shift(f) }   the column of Time Blocks, the mark and what it learned;
                                                                         then the trail run opens into its own view
-   The persona is the other pages': Alex Mercer, the clone's world alex-orientation, the week of October 18 to 24, 2026 (all
+   The persona is the other pages': Alex Mercer, the clone's world alex-orientation, the week of December 6 to 12, 2026 (all
    of it past: no date on the page is ahead of today). */
 (() => {
   const FV = (window.FeatVisuals = window.FeatVisuals || {}), KIT = FV.__kit;
@@ -53,7 +53,7 @@
     // the top bar
     const btn = (x, w, css = '') => add(app, 'v5-a', `left:${U(x)};top:${U(16)};width:${U(w)};height:${U(40)};background:${TILE};display:flex;align-items:center;justify-content:center;${css}`);
     const month = add(app, 'v5-a v5-m', `left:${U(88)};top:${U(16)};width:${U(134)};height:${U(40)};display:flex;align-items:center;padding-left:${U(16)};${lab}`);
-    add(month, '', `transform:translateY(${U(-1.2)})`, 'OCT 2026'); icon(month, '\ue809', 20, '#fff', `margin-left:${U(8)};transform:translateY(${U(-1.5)})`);
+    add(month, '', `transform:translateY(${U(-1.2)})`, 'DEC 2026'); icon(month, '\ue809', 20, '#fff', `margin-left:${U(8)};transform:translateY(${U(-1.5)})`);
     icon(btn(230, 40), '\ue80b', 20); icon(btn(271, 40), '\ue80d', 20);
     const today = btn(319, 92.8, `justify-content:flex-start;padding-left:${U(10.9)}`);
     add(today, 'v5-m', `${lab};transform:translateY(${U(-1.2)})`, 'TODAY');
@@ -79,7 +79,7 @@
   /* A TIME BLOCK'S VIEW at the app's own size: the kit's blockView (assets/feat/v5.js, put here by tools/v10/make_v10.py) with
      its panel 720 by 720 of the app's px, as the app opens it in a window tall enough. Every measure in it is the app's (the
      clone's EventDetail and ViewMode2). */
-  const PV9 = 720, PS = CARD / PV9, DAY = 'Wednesday, Oct 21';
+  const PV9 = 720, PS = CARD / PV9, DAY = 'Wednesday, Dec 9';
   const eLabel = (v) => (v <= 0 ? '0' : v >= 10 ? '10' : (Math.round(v * 10) / 10).toFixed(1));
   const reflSize = (len) => 40 + (24 - 40) * clamp01(len / 250);   // a reflection's type by its length (the app's A.dzr)
   function blockView9(lay, b, o = {}) {
@@ -278,7 +278,7 @@
   }
 
 
-  /* \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 THE WEEK, AS LIVED: the clone's own, block for block. The persona's Time Blocks for October 18 to 24
+  /* \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 THE WEEK, AS LIVED: the clone's own, block for block. The persona's Time Blocks for December 6 to 12
      in the clone's world (alex-orientation) exactly as the clone shows them on that Saturday night in a window 1280 by 800:
      the same 54 blocks in the same places, with their names, readings, marks and photos. It has to be: when the week has
      filled, the page hands over to films recorded from the clone (the Data Explorer), and the two are one picture at the
@@ -298,12 +298,12 @@
       ? 'dx-time-hd' : 'dx-time';
   };
   const WEEK = [[0,0,450,"sleep","Sleep",7.1,"l",null,[1380,450]],[0,450,480,"life","Slow Morning",5.4,"l",null,null],[0,480,585,"health","Long Run with Dana \u2014 Crissy to Bridge",8.2,"rpl","c-01.webp",null],[0,585,630,"health","Recovery \u2014 Sauna & Plunge",8.5,"rl","c-02.webp",null],[0,630,720,"life","Returns + Pharmacy",5.9,"",null,null],[0,720,900,"life","Picnic with the Wilsons \u2014 Dolores Park",8.8,"rpl","c-03.webp",null],[0,900,990,"work","Catch-up \u2014 Week Ahead Prep",5.9,"l",null,null],[1,420,450,"life","Eggs & Toast with the Kids",6.3,"l",null,null],[1,450,480,"life","Dropoff \u2014 Mia & Theo (Sarah had early call)",6.8,"pl",null,null],[1,480,510,"life","Commute \u2014 Tim Ferriss Episode",5.9,"",null,null],[1,510,690,"work","Deep Work \u2014 Board Deck",8.8,"rl","c-04.webp",null],[1,690,720,"work","Focus Block \u2014 Exec Memo",8.5,"rl","c-05.webp",null],[1,720,765,"health","Trace SF \u2014 Push Day",7.5,"rl","c-06.webp",null],[1,765,795,"life","Working Lunch \u2014 Pricing Discussion",6.8,"l",null,null],[1,795,840,"work","Client Sync \u2014 Northwind Renewal",6.2,"l",null,null],[1,840,870,"work","1:1 with Jordan",6.9,"rpl",null,null],[1,870,930,"work","All Hands \u2014 Lumen",6.1,"l",null,null],[2,420,450,"life","Breakfast \u2014 Cereal Morning",7.1,"rl","c-07.webp",null],[2,450,480,"life","Dropoff \u2014 Theo to Kindergarten",6.9,"pl",null,null],[2,480,540,"work","1:1 with Erik (Coach)",7.1,"rpl",null,null],[2,540,600,"work","Deep Work \u2014 Forecast Launch Plan",8.5,"rl","c-08.webp",null],[2,600,720,"work","Project Work \u2014 Q3 Planning",7.8,"l",null,null],[2,720,765,"health","Equinox \u2014 Compound Lifts",7.8,"rl","c-09.webp",null],[2,765,795,"life","Quick Lunch \u2014 Sweetgreen",6.9,"rl","c-10.webp",null],[2,795,825,"work","1:1 with Naomi",7.1,"rpl","c-11.webp",null],[2,825,870,"work","UX Review \u2014 Enterprise Console",6.7,"l",null,null],[2,870,930,"work","Sprint Demos \u2014 Eng",5.9,"l",null,null],[3,420,450,"life","Family Breakfast \u2014 Pancakes",6.4,"l","c-12.webp",null],[3,450,480,"life","School Run",5.9,"pl",null,null],[3,480,510,"life","Walk + BART to Office",6.0,"",null,null],[3,510,600,"work","Deep Work \u2014 Enterprise Motion",7.6,"rl","c-13.webp",null],[3,600,720,"work","Project Work \u2014 Pricing Model",6.0,"l",null,null],[3,720,780,"life","Lunch at Marufuku",6.4,"l",null,null],[3,780,825,"work","1:1 with Rachel (CEO)",5.8,"pl",null,null],[3,825,870,"work","Design Review \u2014 Component Library",6.0,"l",null,null],[3,870,930,"work","Sprint Review & Demos",5.3,"l",null,null],[4,420,450,"life","Family Breakfast",6.1,"l",null,null],[4,450,540,"life","Drive to Sonoma \u2014 Podcast",7.0,"",null,null],[4,540,1020,"work","Leadership Offsite \u2014 Sonoma",8.6,"rpl",null,null],[5,420,450,"life","Offsite Breakfast \u2014 Leadership Team",7.3,"rpl",null,null],[5,450,480,"life","FaceTime with the Kids Before School",6.1,"rpl",null,null],[5,480,540,"work","Coffee + Email Triage",5.8,"l",null,null],[5,540,720,"work","Offsite \u2014 2027 Bets Readout",8.0,"pl",null,null],[5,720,780,"life","Offsite Lunch \u2014 Last Session",7.3,"l",null,null],[5,780,870,"life","Drive Home from Sonoma",6.4,"r",null,null],[5,870,930,"work","Wrap Up \u2014 Weekly Update",6.4,"l",null,null],[6,0,450,"sleep","Sleep",7.6,"l",null,[1380,450]],[6,450,510,"life","Slow Coffee + Newsletter Catchup",7.3,"l",null,null],[6,510,540,"health","Trail Run \u2014 Lands End",8.9,"rl","c-15.webp",null],[6,540,630,"life","Mia's Soccer Game \u2014 Crissy Field",8.6,"rpl",null,null],[6,630,690,"life","Family Breakfast \u2014 Pancakes",null,"l","c-16.webp",null],[6,690,780,"life","Theo's Playdate",8.1,"rpl",null,null],[6,780,840,"life","Lunch with Priya",7.8,"pl","c-17.webp",null],[6,840,930,"life","Costume Shopping with the Kids",7.8,"rp",null,null]];
-  const DAYS7 = [['SUN', '18'], ['MON', '19'], ['TUE', '20'], ['WED', '21'], ['THU', '22'], ['FRI', '23'], ['SAT', '24']];
+  const DAYS7 = [['SUN', '6'], ['MON', '7'], ['TUE', '8'], ['WED', '9'], ['THU', '10'], ['FRI', '11'], ['SAT', '12']];
   /* THE BLOCK THAT OPENS: the trail run at Lands End (8.9 in the app; "an 8.9 trail run at Lands End" is the first thing its own
      Insights write-up names). Wednesday's, at 10:45. The centered calendars show the completed run; the standalone column starts with the planned block. The reflection is the block's own in the clone's world; the hours
      lived are the app's count for that Wednesday. */
   const RUN_PHOTO = '../v9/p-01.webp';
-  const RUN = { title: `Trail Run ${D} Lands End`, s: 645, e: 735, p: 'health', place: 'Lands End', acts: ['Workout'], hours: 'H///375081', day: 'Wednesday, Oct 21', energy: 8.9, say: 'Trail run at Lands End. Foggy and cold. Magic.' };
+  const RUN = { title: `Trail Run ${D} Lands End`, s: 645, e: 735, p: 'health', place: 'Lands End', acts: ['Workout'], hours: 'H///375081', day: 'Wednesday, Dec 9', energy: 8.9, say: 'Trail run at Lands End. Foggy and cold. Magic.' };
 
   /* \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 THE HERO'S APP: whole, as the clone draws live v1.83 in a window 1280 by 800 (the rail, the top bar,
      the days' names 73 down, the hours from 125 down, an hour 80px, the days from 199 across with 9px between them and 72
@@ -533,7 +533,7 @@
     const out = { fill, dx: explore, load, run, finish, closeDrawer, sizeWeek, origin, blocks, layers, get scrollDrawer() { return grabbedDrawer ?? 0; }, get filled() { return mNow; }, get part() { return cur; }, get ran() { return ran; }, get over() { return over; } };
     root.__v10 = out;   // (for the checks)
     root.setAttribute('role', 'img');
-    root.setAttribute('aria-label', `The Existence app on the week of Sunday October 18 to Saturday October 24. The week fills with Time Blocks as it was lived, in the colours of Work, Life, Health and Sleep, each with its name and hours and most with an energy rating; some carry a photo: a long run with Dana, deep work on the board deck, a picnic with the Wilsons, the leadership offsite in Sonoma. Then the Data Explorer opens at the right of the week: where the time went, by pillar, with 91.4% of the week accounted for, and each pillar${Q}s Time Blocks lit in the week in turn. It closes again, and the week stays, full.`);
+    root.setAttribute('aria-label', `The Existence app on the week of Sunday December 6 to Saturday December 12. The week fills with Time Blocks as it was lived, in the colours of Work, Life, Health and Sleep, each with its name and hours and most with an energy rating; some carry a photo: a long run with Dana, deep work on the board deck, a picnic with the Wilsons, the leadership offsite in Sonoma. Then the Data Explorer opens at the right of the week: where the time went, by pillar, with 91.4% of the week accounted for, and each pillar${Q}s Time Blocks lit in the week in turn. It closes again, and the week stays, full.`);
     return out;
   };
 

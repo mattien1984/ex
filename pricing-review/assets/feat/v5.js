@@ -473,7 +473,7 @@
          the app gives it (a name of two lines has an hour and a quarter, of three an hour and a half). Nothing is drawn
          that the app would not draw so. (The foot of the night's Sleep, which stood at the top without words, is gone:
          the week begins at six with each day's first block.)
-       - THE NAMES ARE ALEX MERCER'S OWN, from the clone's world for the persona (alex-orientation, the week of Oct 18):
+       - THE NAMES ARE ALEX MERCER'S OWN, from the clone's world for the persona (alex-orientation, the week of Dec 6):
          his gym and his club, his children's school run, the people he meets and the work he does, as that calendar has
          them, with the app's own dash between a block's kind and its particular.
        - THE WORKOUTS ARE THE ASK'S. The field becomes the middle day's (Trace SF, Push Day, at six), the week as it stood
@@ -481,7 +481,7 @@
          and then the other, each with its pillar's light: three sessions in the week's gold, where there were none */
     const K = 0.75, AW = W / K, AH = H / K, TOPY = 9, HEAD = TOPY + 52, HOUR = 80, PITCH = 106, COLW = PITCH - 9, X0 = (AW - (PITCH * 5 - 9)) / 2, T0 = 360;
     const colX = (i) => X0 + i * PITCH, yAt = (min) => HEAD + 1 + ((min - T0) / 60) * HOUR;
-    const DAYS = [['MON', '19'], ['TUE', '20'], ['WED', '21'], ['THU', '22'], ['FRI', '23']];
+    const DAYS = [['MON', '7'], ['TUE', '8'], ['WED', '9'], ['THU', '10'], ['FRI', '11']];
     const PLAN = [   // each day from six, down the clock: the pillar, the name, how many minutes; 'new' is a workout the ask adds. The first of the middle day is what the field becomes
       [['life', 'Eggs & Toast with the Kids', 90], ['life', 'School Run', 60], ['work', 'Deep Work \u2014 Board Deck', 180]],
       [['health', 'Trail Run \u2014 Lands End', 75, 'new'], ['life', 'Dropoff \u2014 Mia & Theo', 75], ['work', '1:1 with Erik (Coach)', 75], ['work', 'Deep Work \u2014 Forecast Launch Plan', 120]],
@@ -611,7 +611,7 @@
     // the week, as the hero's (the app's week at three quarters, five days, designed blocks back to back), on an evening
     const K = 0.75, AW = W / K, AH = H / K, TOPY = 9, HEAD = TOPY + 52, HOUR = 80, PITCH = 106, COLW = PITCH - 9, X0 = (AW - (PITCH * 5 - 9)) / 2, T0 = 1020;
     const colX = (i) => X0 + i * PITCH, yIn = (min) => ((min - T0) / 60) * HOUR;
-    const DAYS = [['MON', '19'], ['TUE', '20'], ['WED', '21'], ['THU', '22'], ['FRI', '23']];
+    const DAYS = [['MON', '7'], ['TUE', '8'], ['WED', '9'], ['THU', '10'], ['FRI', '11']];
     /* MATT 11/19, later, of the hero's week (and this is the same persona's): "They should all have time and titles ... the titles are very
        generic ... think about our target persona, Alex Mercer, and the clone". So, as in the hero: an evening from five, each
        day's blocks back to back, none under an hour (so each shows its time over its name), each long enough for its whole name, and the
@@ -739,7 +739,7 @@
     const lay = stage(root, W, H, 'v5--hero');
     const K = o.k || 0.75, AW = W / K, AH = H / K, TOPY = 9, HEAD = TOPY + 52, HOUR = 80, PITCH = o.pitch || 106, COLW = PITCH - 9, X0 = (AW - (PITCH * 5 - 9)) / 2, VIEW = AH - HEAD - 1, DAYH = 24 * HOUR;
     const colX = (i) => X0 + i * PITCH, yOf = (min) => (min / 60) * HOUR;
-    const DAYS = [['MON', '19'], ['TUE', '20'], ['WED', '21'], ['THU', '22'], ['FRI', '23']];
+    const DAYS = [['MON', '7'], ['TUE', '8'], ['WED', '9'], ['THU', '10'], ['FRI', '11']];
     const ground = add(lay, 'v5-a', `inset:0;background:${WEEK_GROUND}`);
     const week = add(lay, 'v5-a v5-app', `inset:0;--u:calc(100cqw / ${AW.toFixed(3)});-webkit-mask-image:${WEEK_SIDES},${WEEK_FOOT};mask-image:${WEEK_SIDES},${WEEK_FOOT};-webkit-mask-composite:source-in;mask-composite:intersect`);
     const heads = add(week, 'v5-a', 'inset:0');
@@ -886,7 +886,7 @@
     { title: 'Deep Work', s: 660, e: 750, p: 'work', energy: 9.1, badges: [IC.reflection, IC.place], cover: 'cover-laptop.jpg', say: 'Clear head. The best deep work of the week came right after the run.' },
   ];
   const MORNING_ROWS = rows3(MORNING.map((b) => b.e - b.s));
-  const DAY = 'Tuesday, Oct 20';
+  const DAY = 'Tuesday, Dec 8';
   const pic = (parent, file, css) => { const im = document.createElement('img'); im.alt = ''; im.src = BASE + file; im.setAttribute('style', `position:absolute;${css || ''}`); parent.appendChild(im); return im; };
   // a tile coming in under the script's clock, as a block lands
   const landed = (e, st) => { if (show(e, st ? st.o : 0)) e.style.transform = `translateY(${U(st.dy)}) scale(${st.s.toFixed(4)})`; };
@@ -1334,13 +1334,13 @@
        different patterns that are shaping your week."
      So three of the frames are drawn from the app's parts, as the cards of "It learns" are (a frame is a card's size, 308 of the
      app's px across, and comes in when the page says it is the one showing):
-     streams   the same Tuesday morning the picture had (the clone's alex-orientation, Oct 20, six to ten, its blocks' own names),
+     streams   the same Tuesday morning the picture had (the clone's alex-orientation, Dec 8, six to ten, its blocks' own names),
                one reading, the heart's. The bars come in one after another and the line is drawn across them, as on the move card.
                (The clone has no motion for Streams arriving, which is why the picture stood still: this is the cards' own.)
      insights  the app's Insights screen itself, at one scale: its tabs and the week pinned, and under them the Summary tab going
                down through the Assistant's write-up of the week, then Time and Energy with their charts (his note of 11/20 is
                over the scene, with how it is laid out).
-     calendar  three days of the persona's week as lived (the same world, Oct 19 to 21, from eight), with the hero's top (the line
+     calendar  three days of the persona's week as lived (the same world, Dec 7 to 21, from eight), with the hero's top (the line
                of light, the day heads, the fades), on the app's Energy layer and then on its Reflection layer: the top bar's
                layer button is pressed, the app's Layers menu opens under it, the other layer is picked and the week changes
                (the app's 0.3s fade from one layer to the other), and back. The tiles are the layers' own (energyTile,
@@ -1348,7 +1348,7 @@
   const SEES = {
     streams(lay, o = {}) {   // o (the desktop page's, assets/feat/v8.js): { W, H, from, to, ticks, bars, lines, stops, cardX, label }; none of it given, the phone's frame
       const D = '\u2014';
-      // the morning's blocks (the clone's world for the persona, Tuesday Oct 20). felt: the block's own energy reading, for the read-out
+      // the morning's blocks (the clone's world for the persona, Tuesday Dec 8). felt: the block's own energy reading, for the read-out
       const BARS = o.bars || [{ s: 2, e: 6.17, p: 'sleep', title: 'Sleep', felt: 6.1 }, { s: 6.17, e: 6.5, p: 'health', title: `Morning Loop ${D} Pier 7`, felt: 4.1 }, { s: 6.5, e: 6.67, p: 'health', title: '', name: 'Morning Meditation', felt: 5.2 }, { s: 6.67, e: 7, p: 'life', title: `Get Ready ${D} Quick Inbox Scan`, felt: 5.5 },
         { s: 7, e: 7.5, p: 'life', title: `Breakfast ${D} Cereal Morning`, felt: 7.1 }, { s: 7.5, e: 8, p: 'life', title: `Dropoff ${D} Theo to Kindergarten`, felt: 6.9 }, { s: 8, e: 9, p: 'work', title: '1:1 with Erik (Coach)', felt: 7.1 },
         { s: 9, e: 10, p: 'work', title: `Deep Work ${D} Forecast Launch Plan`, felt: 8.5 }, { s: 10, e: 12, p: 'work', title: `Project Work ${D} Q3 Planning`, felt: 7.8 }];
@@ -1435,7 +1435,7 @@
          line is the app's own times 0.66: a 1px edge is two thirds of a px), laid out as the clone lays it out (screens/Insights.tsx and
          screens/insights/summary.tsx, blocks.tsx AiBlock, ui.tsx, feedback.tsx):
          - PINNED, as in the app: the five tabs (32 tall, 4px corners, a 1px edge of white 30%, a 16px icon and a 12px label; the open one
-           white 10%), the week ("October 18 \u2013 October 24, 2026") and its W/// line. Each tab scrolls under them from the app's own line
+           white 10%), the week ("December 6 \u2013 December 12, 2026") and its W/// line. Each tab scrolls under them from the app's own line
            (194 down its screen), its top and foot fading over 60px while there is more that way, the app's 8px scrollbar showing while
            it moves.
          - SUMMARY first, and it goes down by itself: the week's write-up as the app sets it (the title, the paragraphs in grey with
@@ -1466,7 +1466,7 @@
         icon(at(COL - 92, 0, 40, 40), '\ue898', 20); icon(at(COL - 48, 0, 40, 40), '\ue897', 20);
         return r;
       };
-      // SUMMARY: the week's write-up (the clone's ai-summaries, overall, for the week of Oct 18), as summary.tsx lays it out
+      // SUMMARY: the week's write-up (the clone's ai-summaries, overall, for the week of Dec 6), as summary.tsx lays it out
       const SUM = { title: 'Illustrative example',
         paras: [[['On days you worked out before work, you reported higher afternoon energy. Consider protecting that time next week.']]],
         media: [['see-sum-run.webp', 1.498, `Long Run with Dana ${D} Crissy to Bridge`], ['see-sum-picnic.webp', 1.5, `Picnic with the Wilsons ${D} Dolores Park`]],
@@ -1521,7 +1521,7 @@
         add(c, 'v5-m', `position:relative;margin-left:${U(8)};${mono(12, 0)};color:#fff`, name);
         return [key, fill];
       }));
-      const week = add(A, 'v5-a v5-s', `left:${U(X0)};top:${U(TOP + 56)};white-space:nowrap;${serif(24)}`, 'October 18 \u2013 October 24, 2026');
+      const week = add(A, 'v5-a v5-s', `left:${U(X0)};top:${U(TOP + 56)};white-space:nowrap;${serif(24)}`, 'December 6 \u2013 December 12, 2026');
       const lived = add(A, 'v5-a v5-m', `left:${U(X0)};top:${U(TOP + 85)};white-space:nowrap;${mono(14, 1.12)};color:rgba(255,255,255,.5)`, 'W///2233');
       // the clock: SUMMARY arrives, waits a moment, goes down to its foot; then TIME, then ENERGY, each arriving and going down to its chart
       const T = { arrive: 0.6, down: 1.1, glide: 5.2, foot: 0.7, wait: 1.2, to: 0.9, each: 3.1 };
@@ -1556,10 +1556,10 @@
       const flat = (runs) => runs.map((r) => r[0]).join('');
       return { dur: DUR, render, loop: true, rest: 1, T,
         parts: { A, view, thumb, bar, chips, week, lived, pages, order: ORDER, sum: SUM, state, AW, COL, VIEWY, VIEWH, K: CARD / AW, again: () => { wide = -1; } },
-        label: `Insights in the app, for the week of October 18 to 24, its tabs across the top: Summary, Time, Energy, Reflection, Media. The Summary tab is the Assistant\u2019s write-up of the week, and it scrolls down through it: \u201c${SUM.title}.\u201d ${SUM.paras.map(flat).join(' ')} Photos of the long run and the picnic. A reflection quoted: \u201c${SUM.quote.text}\u201d Then \u201c${SUM.next.heading}\u201d: \u201c${SUM.next.quote.text}\u201d After it the Time tab, \u201c${TABBED[0].title}\u201d: ${TABBED[0].body} With the week\u2019s pillars drawn as a wheel. And the Energy tab, \u201c${TABBED[1].title}\u201d: ${TABBED[1].body} With the week\u2019s average, 7.1, in its orb.` };
+        label: `Insights in the app, for the week of December 6 to 12, its tabs across the top: Summary, Time, Energy, Reflection, Media. The Summary tab is the Assistant\u2019s write-up of the week, and it scrolls down through it: \u201c${SUM.title}.\u201d ${SUM.paras.map(flat).join(' ')} Photos of the long run and the picnic. A reflection quoted: \u201c${SUM.quote.text}\u201d Then \u201c${SUM.next.heading}\u201d: \u201c${SUM.next.quote.text}\u201d After it the Time tab, \u201c${TABBED[0].title}\u201d: ${TABBED[0].body} With the week\u2019s pillars drawn as a wheel. And the Energy tab, \u201c${TABBED[1].title}\u201d: ${TABBED[1].body} With the week\u2019s average, 7.1, in its orb.` };
     },
     calendar(lay, o = {}) {   // o (the desktop page's): { AW, days, pitch, x0, barX, week, labels, lastHour, mid }; none of it given, the phone's frame
-      const D = '\u2014', K = 0.75, AW = o.AW || CARD / K, DAYS = o.days || [['MON', '19'], ['TUE', '20'], ['WED', '21']], MID = o.mid != null ? o.mid : 1;
+      const D = '\u2014', K = 0.75, AW = o.AW || CARD / K, DAYS = o.days || [['MON', '7'], ['TUE', '8'], ['WED', '9']], MID = o.mid != null ? o.mid : 1;
       const TOPY = 66, HEAD = TOPY + 52, HOUR = 80, PITCH = o.pitch || 128, COLW = PITCH - 9, X0 = o.x0 != null ? o.x0 : (AW - (PITCH * DAYS.length - 9)) / 2, BARX = o.barX != null ? o.barX : X0, T0 = 480;   // three days, each column a little wider than the hero's (119 for its 97), so a reflection has room to be read
       const colX = (i) => X0 + i * PITCH, yOf = (min) => ((min - T0) / 60) * HOUR;
       const A = add(lay, 'v5-a v5-app', `inset:0;--u:calc(100cqw / ${AW.toFixed(3)});overflow:hidden;background:#000`);

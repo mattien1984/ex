@@ -2,22 +2,10 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<script>
-  // Retire the cached password gate on its next visit to the open homepage.
-  const reviewWorker = navigator.serviceWorker?.controller;
-  if (reviewWorker && new URL(reviewWorker.scriptURL).pathname === new URL('worker.js', location.href).pathname) {
-    navigator.serviceWorker.addEventListener('message', event => {
-      if (event.data === 'review-session') event.ports[0]?.postMessage(null);
-    });
-    navigator.serviceWorker.getRegistration().then(async registration => {
-      if (registration && await registration.unregister()) location.reload();
-    }).catch(() => {});
-  }
-</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Existence | Pricing background preview</title>
-<meta name="description" content="Existence is a Time Intelligence Platform that helps you plan your time, understand how you live it, and create it with greater intention.">
+<meta name="description" content="Existence is a Time Intelligence Platform that helps you design your time, understand how you lived it, and create it with greater intention.">
 
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon/favicon-48.png">
@@ -418,9 +406,9 @@ main{position:relative;z-index:1}
 <link rel="stylesheet" href="assets/feat/hero-b.css">
 <script src="site/chrome.js?centered=2" data-sibling-preview="https://mattien1984.github.io/existence-homepage-product-update-2/full-site/"></script>
 <link rel="stylesheet" href="integrations.css?review=pricing-testimonials">
-<link rel="stylesheet" href="motion.css?review=2">
+<link rel="stylesheet" href="motion.css?review=december-sequence">
 <link rel="stylesheet" href="insights.css?review=weekly-report-frost">
-<link rel="stylesheet" href="concepts.css?review=account-running-photo">
+<link rel="stylesheet" href="concepts.css?review=two-finishes">
 <style>
 /* The live Pricing backdrop uses a fixed grid and photograph under one radial shade. */
 html { background:#000; }
@@ -614,7 +602,7 @@ body { background:transparent; }
       <div class="centered-hero" id="centeredHero">
         <div class="copy" id="heroCopy">
           <h1 class="hin0" id="heroH">See your time like never before.</h1>
-          <p class="hin0" id="heroSub">Existence is a Time Intelligence Platform that helps you plan your time, understand how you live it, and create it with greater intention.</p>
+          <p class="hin0" id="heroSub">Existence is a Time Intelligence Platform that helps you design your time, understand how you lived it, and create it with greater intention.</p>
           <div class="hero__ctas hin0" id="heroCtas">
             <a class="btn btn--primary" data-go="pricing" href="../existence-pricing/pricing-site.html">Try it free</a>
             <a class="badge" href="https://apps.apple.com/us/app/existence/id6742516623" aria-label="Download on the App Store"><img src="assets/app-store-badge.svg" alt="Download on the App Store"></a>
@@ -638,36 +626,35 @@ body { background:transparent; }
         </div></div>
       </div>
       <section id="dimensions" aria-labelledby="dimensionTitle" inert>
-        <header><h2 id="dimensionTitle">More than a calendar event.</h2><p>A Time Block captures your plans and lived experience, from what you do to how it feels.</p></header>
-        <div class="dimension-row"><article><div class="slot"><div class="mini"><i data-box="panel"></i></div></div><div class="caption"><h3><i class="v5-ic" aria-hidden="true">&#xe899;</i>Structure your time</h3><p>Plan what you'll do, when, where, and with whom. Adjust it as life unfolds.</p></div></article><article><div class="slot"><div class="mini"><i data-box="panel"></i></div></div><div class="caption"><h3><i class="v5-ic" aria-hidden="true">&#xe840;</i>Rate your energy</h3><p>Measure the quality of your time by how it makes you feel.</p></div></article><article><div class="slot"><div class="mini"><i data-box="panel"></i></div></div><div class="caption"><h3><i class="v5-ic" aria-hidden="true">&#xe883;</i>Reflect on your time</h3><p>Capture what the experience meant, what you learned, and what you want to remember.</p></div></article><article><div class="slot"><div class="mini"><i data-box="panel"></i></div></div><div class="caption"><h3><i class="v5-ic" aria-hidden="true">&#xe832;</i>Preserve your memories</h3><p>Add photos and videos to the moments that matter.</p></div></article></div>
+        <header><h2 id="dimensionTitle">Not a calendar event. A block of self-creation.</h2><p>Time Blocks make your time visible. Design what you'll do, then capture how it felt and what it meant.</p></header>
+        <div class="dimension-row"><article><div class="slot"><div class="mini"><i data-box="panel"></i></div></div><div class="caption"><h3><i class="v5-ic" aria-hidden="true">&#xe899;</i>Structure your time</h3><p>Define what you'll do, when, where, and with whom. Adjust it as life unfolds.</p></div></article><article><div class="slot"><div class="mini"><i data-box="panel"></i></div></div><div class="caption"><h3><i class="v5-ic" aria-hidden="true">&#xe840;</i>Rate your energy</h3><p>Measure the quality of your time by how it makes you feel.</p></div></article><article><div class="slot"><div class="mini"><i data-box="panel"></i></div></div><div class="caption"><h3><i class="v5-ic" aria-hidden="true">&#xe883;</i>Reflect on your time</h3><p>Write down what the experience meant, what you learned, and what you want to remember.</p></div></article><article><div class="slot"><div class="mini"><i data-box="panel"></i></div></div><div class="caption"><h3><i class="v5-ic" aria-hidden="true">&#xe832;</i>Preserve your memories</h3><p>Add photos and videos to the moments that matter.</p></div></article></div>
         <div id="centerPanel" aria-hidden="true"></div>
       </section>
       <section id="insightSection" class="centered-hero" aria-labelledby="insightTitle">
         <div id="insights" inert><h2 id="insightTitle">Together, your Time Blocks reveal the person you're creating.</h2><p>Existence turns your Time Blocks into intelligence, showing you where your time goes, how it feels, and how closely it matches your plans.</p><div class="insight-controls" role="group" aria-label="Insight views"></div></div>
         <div class="h10__calwrap"><div class="h10__shot">
-          <div class="frame"><p id="insightLine"><b>See what your time reveals.</b><br>Discover patterns and connections you might never see on your own.</p><div class="frame__in"><div class="frame__screen"><div id="lowerCal"></div><div id="insightScreen" aria-hidden="true"><img alt=""><video muted playsinline preload="none"></video></div></div></div></div>
+          <div class="frame"><p id="insightLine">Uncover patterns, connections, and opportunities within your time that you might never see on your own.</p><div class="frame__in"><div class="frame__screen"><div id="lowerCal"></div><div id="insightScreen" aria-hidden="true"><img alt=""><video muted playsinline preload="none"></video></div></div></div></div>
         </div></div>
       </section>
       <div id="tbStage" class="tb flight" aria-hidden="true"><i data-box="panel"></i></div>
       <div id="landingStage" class="tb flight" aria-hidden="true"><i data-box="panel"></i></div>
   </section>
   <div class="light-sections">
-  <section class="feature-band" id="how"><div class="feature-text"><h2>What you can see, you can shape.</h2>
+  <section class="feature-band" id="how"><div class="feature-text"><h2>Intentionally create yourself.</h2>
     <p>Five minutes a day. Three simple check-ins.</p><a class="more" data-go="how" href="../existence-how-it-works/how-it-works-site.html">Explore how it works <i class="link-arrow" aria-hidden="true">↗</i></a>
     <div class="section-signup"><a class="btn btn--primary" data-go="pricing" href="../existence-pricing/pricing-site.html">Try it free</a></div></div>
     <div class="run-walkthrough">
       <div class="run-controls"><div class="run-steps" role="group" aria-label="Trail run walkthrough">
-        <button type="button" aria-controls="aiStage" aria-pressed="true"><strong>Design</strong><span>AI plans the run</span></button>
-        <button type="button" aria-controls="aiStage" aria-pressed="false"><strong>Account</strong><span>Capture the run</span></button>
-        <button type="button" aria-controls="aiStage" aria-pressed="false"><strong>Optimize</strong><span>AI suggests the next run</span></button>
+        <button type="button" aria-controls="aiStage" aria-pressed="true"><strong>Design your day.</strong><span>AI plans the run</span></button>
+        <button type="button" aria-controls="aiStage" aria-pressed="false"><strong>Check in as you live it.</strong><span>Capture the run</span></button>
+        <button type="button" aria-controls="aiStage" aria-pressed="false"><strong>Reflect on what you created.</strong><span>AI suggests the next run</span></button>
       </div><button type="button" class="run-playback" aria-controls="aiStage" aria-label="Pause walkthrough" data-paused="false"></button></div>
       <div class="feature-window"><div id="aiStage" data-run-preview></div></div>
     </div></section>
   <section class="integrations" id="streams" data-background="1" aria-labelledby="integrations-title">
     <header>
       
-      <h2 id="integrations-title">Bring more of your life into view.</h2>
-      <p class="integration-intro">Connect the tools you already use to deepen your understanding of your time.</p>
+      <h2 id="integrations-title">Connect your tools. Understand your time more deeply.</h2>
     </header>
     <div class="integration-cards">
       <article class="integration-card">
@@ -677,7 +664,7 @@ body { background:transparent; }
         </div>
         <div class="integration-demo calendar-demo">
           <ex-grid static></ex-grid>
-          <div class="calendar-merge" role="img" aria-label="Personal and work Google calendars merge into Wednesday, October 21. Personal adds school drop-off at 8 AM, Work adds product review at 9 AM, and Personal adds lunch at Marufuku at noon.">
+          <div class="calendar-merge" role="img" aria-label="Personal and work Google calendars merge into Wednesday, December 9. Personal adds school drop-off at 8 AM, Work adds product review at 9 AM, and Personal adds lunch at Marufuku at noon.">
             <div class="calendar-sources" aria-hidden="true">
               <span><img src="assets/logos/google-calendar.svg" alt="">Personal<i class="send-ring"></i></span>
               <span><img src="assets/logos/google-calendar.svg" alt="">Work<i class="send-ring"></i></span>
@@ -689,7 +676,7 @@ body { background:transparent; }
             <div class="calendar-day" aria-hidden="true">
               <div class="calendar-day-head">
                 <img src="assets/feat/app-logo-ring.png" alt="">Wednesday
-                <span class="merge-status"><span class="merge-thinking">Merging calendars</span><span class="merge-date">Oct 21</span></span>
+                <span class="merge-status"><span class="merge-thinking">Merging calendars</span><span class="merge-date">Dec 9</span></span>
               </div>
               <div class="calendar-hour" data-source="personal"><time>8 AM</time><i class="merge-placeholder"></i><span>School drop-off</span></div>
               <div class="calendar-hour" data-source="work"><time>9 AM</time><i class="merge-placeholder"></i><span>Product review</span></div>
@@ -701,7 +688,7 @@ body { background:transparent; }
       <article class="integration-card">
         <div class="integration-copy">
           <h3>Connect your wearables</h3>
-          <p>Understand your biometric data in the context of how you actually live.</p>
+          <p>See your biometric data alongside what you were doing and how you felt.</p>
         </div>
         <div class="integration-demo wearable-demo">
           <ex-grid static></ex-grid>
@@ -717,7 +704,7 @@ body { background:transparent; }
       <article class="integration-card">
         <div class="integration-copy">
           <h3>Connect your AI</h3>
-          <p>Connect ChatGPT or Claude to interact with your time, uncover insights, and create the time ahead.</p>
+          <p>Use ChatGPT or Claude to uncover insights, update Time Blocks, and design your time.</p>
         </div>
         <div class="integration-demo ai-connections" role="img" aria-label="Claude and OpenAI each connect directly to Existence.">
           <ex-grid static></ex-grid>
@@ -748,7 +735,7 @@ body { background:transparent; }
     <div class="section-signup"><a class="btn btn--primary" data-go="pricing" href="../existence-pricing/pricing-site.html">Try it free</a></div>
   </section>
   <section class="members" id="testimonials" data-option="1">
-    <h2>What happens when you see<br> your time differently.</h2>
+    <h2>What happens when you create time intentionally?</h2>
     <svg width="0" height="0" aria-hidden="true" style="position:absolute">
       <symbol id="testimonial-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></symbol>
     </svg>
@@ -780,8 +767,8 @@ body { background:transparent; }
     <div class="faq-panel">
       <h2 id="faq-title">Questions, answered.</h2>
       <div class="faq-questions">
-        <details><summary>Is Existence a calendar?</summary><p>It's more than a calendar. Plan your time, capture how you actually live it, and use the insights to make more intentional choices.</p></details>
-        <details><summary>How much time does it take?</summary><p>Three short daily check-ins help you plan, account for your time, and learn from it. Use what you discover to shape the week ahead.</p></details>
+        <details><summary>Is Existence a calendar?</summary><p>It's more than a calendar. Design your time, capture what actually happens, and use the insights to make more intentional choices.</p></details>
+        <details><summary>How much time does it take?</summary><p>About five minutes a day, across three short check-ins. Design your day, update your Time Blocks as you go, and use what you learn to shape the next one.</p></details>
         <details><summary>What tools and devices does Existence support?</summary><p><a data-go="streams" href="#streams">Explore integrations</a> for calendars, wearables, and AI.</p></details>
         <details><summary>What happens after my free trial?</summary><p>Check the price, renewal date, and cancellation instructions when you sign up. Depending on your offer, your trial may convert to a paid subscription. <a href="https://www.existence.io/terms-of-service">Read the Terms of Service.</a></p></details>
         <details><summary>Is my data private?</summary><p>We never sell your personal information. <a href="https://www.existence.io/privacy-policy">Read the Privacy Policy.</a></p></details>
@@ -811,8 +798,8 @@ body { background:transparent; }
 <template id="weekly-summary">
   <article class="weekly-report" aria-labelledby="weekly-report-title">
     <header>
-      <p class="report-date"><time datetime="2026-10-18">October 18</time> – <time datetime="2026-10-24">24, 2026</time></p>
-      <h3 id="weekly-report-title">Three bets in a barn</h3>
+      <p class="report-date"><time datetime="2026-12-06">December 6</time> – <time datetime="2026-12-12">12, 2026</time></p>
+      <h3 id="weekly-report-title">You found energy in focused work</h3>
     </header>
     <p class="report-intro">Two days in Sonoma gave your team room to choose three priorities for 2027. Your board-deck session scored almost as high for energy as your best run. The time that was harder to protect this week was at home.</p>
     <dl class="report-highlights" aria-label="Weekly highlights">
@@ -839,13 +826,13 @@ body { background:transparent; }
     </section>
   </article>
 </template>
-<script src="assets/feat/v5.js"></script>
-<script src="assets/feat/v9.js"></script>
-<script src="assets/feat/v10.js?centered=5"></script>
+<script src="assets/feat/v5.js?review=december-sequence"></script>
+<script src="assets/feat/v9.js?review=december-sequence"></script>
+<script src="assets/feat/v10.js?review=december-sequence"></script>
 <script src="motion.js?review=2"></script>
-<script src="insights.js?review=insights-autoplay"></script>
-<script src="assets/feat/home-story.js?review=2"></script>
-<script src="concepts.js?review=silver-first"></script>
+<script src="insights.js?review=summary-bottom-hold"></script>
+<script src="assets/feat/home-story.js?review=december-sequence"></script>
+<script src="concepts.js?review=two-finishes"></script>
 <script src="integrations.js?review=default-layout"></script>
 </body>
 </html>
