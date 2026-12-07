@@ -355,17 +355,18 @@
 }
 #how[data-option="1"] .cx-checkins > li { display:flex; flex-direction:column; overflow:visible; background:none; }
 #how[data-option="1"] .cx-checkin-copy {
-  --step-badge-size:clamp(38px,3.8vw,58px);
-  padding:clamp(14px,1.2vw,20px) 0 0 calc(var(--step-badge-size) + 2px);
+  --step-badge-size:min(15%,clamp(32px,3.3vw,49px));
+  margin-top:7%;
+  padding:2% 0 0 calc(8% + var(--step-badge-size));
 }
 #how[data-option="1"] .cx-checkin-copy h3 {
   display:block; font-size:clamp(24px,2vw,34px); line-height:1.04; color:#fff;
 }
 #how[data-option="1"] .cx-index {
-  position:absolute; top:0; left:0; transform:translate(-45%,-25%); z-index:1;
-  width:var(--step-badge-size); height:var(--step-badge-size);
+  position:absolute; top:0; left:1%; transform:none;
+  width:var(--step-badge-size); height:auto; aspect-ratio:1;
   border-radius:0; background:white; color:#111; letter-spacing:0;
-  font:400 clamp(16px,1.45vw,23px)/1 CXMono,monospace; backdrop-filter:none;
+  font:400 clamp(14px,1.35vw,21px)/1 CXMono,monospace; backdrop-filter:none;
 }
 #how[data-option="1"] .cx-checkin-copy p {
   color:var(--ember-muted); font-size:clamp(15px,1.23vw,21px); line-height:1.42; margin-top:12px;
@@ -457,6 +458,7 @@
   #how[data-option="1"] .cx-checkins { grid-template-columns:1fr; gap:32px; }
   #how[data-option="1"] .cx-heading h2 { font-size:clamp(33px,7.8vw,44px); }
   #how[data-option="1"] .cx-checkin-window { max-width:360px; }
+  #how[data-option="1"] .cx-checkins > li { max-width:360px; }
 }
 
 /* Pricing card finishes in the homepage's featured testimonial layout. */
