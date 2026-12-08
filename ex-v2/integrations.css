@@ -105,7 +105,11 @@
 #streams:is([data-background="1"], [data-background="4"]) .integration-demo::before {
   background:rgb(5 8 9 / 24%);
 }
-#streams:is([data-background="1"], [data-background="4"]) :is(.calendar-join, .ai-traces) {
+#streams[data-background="graphite"] .integration-demo {
+  --grid-filter:none; --grid-blend:screen; --grid-opacity:.12;
+}
+#streams[data-background="graphite"] .integration-demo::before {content:none;}
+#streams:is([data-background="1"], [data-background="4"], [data-background="graphite"]) :is(.calendar-join, .ai-traces) {
   stroke:rgb(255 255 255 / 66%);
 }
 
@@ -193,8 +197,14 @@
 #streams .integration-visual .integration-demo {
   height:100%; min-height:168px; aspect-ratio:1.55; padding-block:1cqw;
 }
-#streams .integration-demo > :is(.calendar-merge, .wearable-sheet, .ai-exchange) {scale:1.09;}
-#streams .calendar-demo {grid-template-columns:minmax(0,1fr);}
+#streams .integration-demo > :is(.wearable-sheet, .ai-exchange) {scale:1.09;}
+#streams .calendar-demo {grid-template-columns:minmax(0,1fr); padding-inline:0;}
+#streams .calendar-merge {width:min(78%,250px); justify-self:center;}
+#streams .calendar-sources span {font-size:clamp(10px,4.5cqw,13px); gap:1.3cqw;}
+#streams .calendar-hour {grid-template-columns:5ch minmax(0,1fr); column-gap:3px; font:400 clamp(8px,3.4cqw,10px)/1.2 var(--mono);}
+#streams .calendar-hour time {font:inherit; white-space:nowrap;}
+#streams .calendar-hour span {font-size:clamp(10px,4.3cqw,13px);}
+#streams .calendar-day-head {letter-spacing:0;}
 #streams .wearable-demo {padding-inline:9cqw;}
 #streams .wearable-key {padding:1.3cqw 3cqw;}
 #streams .calendar-join {height:7cqw;}
@@ -203,11 +213,11 @@
 #streams .integration-copy h3 {color:white; font-size:clamp(23px,2.1vw,34px); line-height:1.08; text-wrap:pretty;}
 #streams .integration-copy p {color:var(--ember-muted); margin:10px 0 0; font-size:clamp(15px,1.13vw,18px); line-height:1.48; text-wrap:balance;}
 @media (min-width:981px) {
-  #streams .integration-cards {
+  #streams.integrations {
     --demo-width:clamp(190px,16vw,256px);
-    font-size:clamp(15px,1.13vw,18px);
-    width:min(100%,calc(var(--demo-width) + 20.8em + 38px));
-    justify-self:end;
+    --card-width:calc(var(--demo-width) + clamp(312px,23.504vw,374.4px) + 38px);
+    grid-template-columns:minmax(0,clamp(340px,30vw,460px)) minmax(0,var(--card-width));
+    justify-content:center; column-gap:clamp(20px,2vw,32px);
   }
   #streams .integration-card {grid-template-columns:var(--demo-width) minmax(0,1fr);}
   #streams .integration-copy {padding-inline:18px;}

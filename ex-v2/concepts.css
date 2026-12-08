@@ -405,7 +405,8 @@
 #how .cx-finishes input:checked + span { background:#292d2c; box-shadow:inset 2px 0 white; color:white; }
 #how .cx-finishes label:hover span { color:white; }
 #how .cx-finishes input:focus-visible + span { outline:2px solid white; outline-offset:-3px; }
-#how[data-finish="inverse"] .cx-checkin-window {
+#how[data-finish="inverse"] .cx-checkin-window,
+#streams[data-background="graphite"] .integration-demo {
   background:
     radial-gradient(ellipse at 100% 100%, rgb(0 0 0 / 30%), transparent 60%),
     linear-gradient(157deg, #101010 8%, #191919 26%, #343434 41%,
