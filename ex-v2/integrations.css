@@ -105,13 +105,19 @@
 #streams:is([data-background="1"], [data-background="4"]) .integration-demo::before {
   background:rgb(5 8 9 / 24%);
 }
-/* The artwork shares the enclosing row’s charcoal surface. */
+/* The arc is transparent over the shared charcoal and fades before the copy. */
 #streams[data-background="charcoal"] .integration-demo {
   --grid-filter:none; --grid-blend:screen; --grid-opacity:.12;
   border:0;
   background:transparent;
 }
-#streams[data-background="charcoal"] .integration-demo::before {content:none;}
+#streams[data-background="charcoal"] .integration-demo::before {
+  content:"";
+  background:url("assets/card-backgrounds/silver-arc.webp") center / 100% 100% no-repeat;
+  opacity:.82;
+  mask-image:linear-gradient(to right, black 34%, rgb(0 0 0 / 82%) 53%, transparent 96%);
+}
+#streams[data-background="charcoal"] .ai-connections::before {opacity:.45;}
 #streams[data-background="charcoal"] .integration-demo > ex-grid {
   mask-image:radial-gradient(ellipse 53% 56% at center, black 60%, transparent 100%);
 }
@@ -252,6 +258,9 @@
   #streams .integration-partners {margin-top:24px;}
 }
 @media (max-width:580px) {
+  #streams[data-background="charcoal"] .integration-demo::before {
+    mask-image:linear-gradient(to bottom, black 48%, transparent 97%);
+  }
   #streams.integrations {max-width:480px; padding-inline:20px;}
   #streams #integrations-title {font-size:clamp(36px,8.6vw,46px);}
   #streams .integration-card {grid-template-columns:minmax(0,1fr); gap:0; padding:0;}
