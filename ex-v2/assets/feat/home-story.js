@@ -411,15 +411,7 @@
     reduced.addEventListener('change', syncPlayback);
     document.addEventListener('visibilitychange', syncPlayback);
   }
-  const streams = visuals.v9streams($('#streamsStage'), {h:496});
-  new IntersectionObserver(entries => {
-    for (const e of entries) {
-      if (e.isIntersecting) {
-        e.target.classList.add('is-on');
-        if (!reduced.matches) streams?.restart();
-      } else streams?.pause();
-    }
-  }, {threshold:.18}).observe($('#streamsStage'));
+  visuals.wearableExcerpt($('.wearable-sheet'));
   if (runPreview) {
     const calendar = aiStage.querySelector('.v5-lay');
     let entryObserver, entryShare;

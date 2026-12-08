@@ -692,6 +692,53 @@
     { s: 7, e: 7.5, p: 'life', title: `Breakfast ${D} Cereal Morning`, felt: 7.1 }, { s: 7.5, e: 8, p: 'life', title: `Dropoff ${D} Theo to Kindergarten`, felt: 6.9 }, { s: 8, e: 9, p: 'work', title: '1:1 with Erik (Coach)', felt: 7.1 },
     { s: 9, e: 10, p: 'work', title: `Deep Work ${D} Forecast Launch Plan`, felt: 8.5 }, { s: 10, e: 12, p: 'work', title: `Project Work ${D} Q3 Planning`, felt: 7.8 }, { s: 12, e: 12.75, p: 'health', title: `Equinox ${D} Compound Lifts`, felt: 7.8 },
     { s: 12.75, e: 13.25, p: 'life', title: `Quick Lunch ${D} Sweetgreen`, felt: 6.9 }, { s: 13.25, e: 13.75, p: 'work', title: '1:1 with Naomi', felt: 7.1 }, { s: 13.75, e: 14.5, p: 'work', title: `UX Review ${D} Enterprise Console`, felt: 6.7 }];
+  // Magnify the stretch of the Streams day where lifting gives way to lunch.
+  FV.wearableExcerpt = root => {
+    const find = selector => root.querySelector(selector);
+    const start = 12.2, end = 13.2;
+    const x = hour => (hour - start) * 200 / (end - start);
+    const y = level => 45 - level * 42;
+    const workout = DAY_BARS.find(block => block.s === 12);
+    const lunch = DAY_BARS.find(block => block.s === workout.e);
+    find('.workout-band').setAttribute('width', x(workout.e));
+    function trace(marks, rough, seed, selector) {
+      const samples = reading(marks, .05, rough, seed).filter(([hour]) => hour >= start && hour <= end);
+      const path = samples.map(([hour, level], i) => (i ? 'L' : 'M') + x(hour).toFixed(2) + ',' + y(level).toFixed(2));
+      find(selector).setAttribute('d', path.join(' '));
+      return hour => {
+        const i = samples.findIndex(([time]) => time >= hour);
+        const [t0, low] = samples[i - 1], [t1, high] = samples[i];
+        return mix(low, high, (hour - t0) / (t1 - t0));
+      };
+    }
+    const heart = trace(DAY_HR, .016, 3.7, '.heart-trace');
+    const hrv = trace(DAY_HRV, .02, 1.9, '.hrv-trace');
+    const cursor = find('.wearable-cursor'), hrPoint = find('.heart-point'), hrvPoint = find('.hrv-point');
+    const time = find('time'), title = find('strong'), energy = find('.wearable-energy');
+    const hrValue = find('.heart-value'), hrvValue = find('.hrv-value');
+    let lastMinute;
+    const api = player(root, 10, seconds => {
+      // Pause on each activity so the labels and both readings can be read together.
+      const travel = INOUT(clamp01((seconds - 2) / 3)) - INOUT(clamp01((seconds - 7) / 3));
+      const hour = mix(12 + 25 / 60, 13, travel);
+      const minute = Math.round(hour * 60);
+      const pulse = heart(hour), variability = hrv(hour);
+      cursor.setAttribute('transform', 'translate(' + x(hour) + ' 0)');
+      hrPoint.setAttribute('cy', y(pulse));
+      hrvPoint.setAttribute('cy', y(variability));
+      hrValue.textContent = Math.round(35 + 105 * pulse);
+      hrvValue.textContent = Math.round(15 + 95 * variability);
+      if (minute === lastMinute) return;
+      lastMinute = minute;
+      const block = minute < workout.e * 60 ? workout : lunch;
+      const clock = clockOf(minute);
+      time.textContent = clock.t + ' ' + clock.ap;
+      title.textContent = block === workout ? 'Compound lifts' : 'Lunch at Sweetgreen';
+      energy.textContent = 'ϟ ' + block.felt;
+    }, {loop:true, rest:0});
+    whileSeen(root, api, .18);
+  };
+
   FV.v9streams = (root, o = {}) => {
     const SW = 880, SH = o.h || 620;   // (o.h: the picture's height to its 880 across, 620 unless said. The second version's page has it at 496: MATT 11/24, "leave the bottom base but reduce the height of this module by about 20%")
     /* MATT 11/24, of the two gold bars at the day's start: "this morning loop vertical time block should not be split...". The day's

@@ -405,7 +405,7 @@ main{position:relative;z-index:1}
 <link rel="stylesheet" href="assets/feat/home-story.css">
 <link rel="stylesheet" href="assets/feat/hero-b.css">
 <script src="site/chrome.js?review=live-shell" data-sibling-preview="https://mattien1984.github.io/existence-homepage-product-update-2/full-site/"></script>
-<link rel="stylesheet" href="integrations.css?review=graphite-calendar">
+<link rel="stylesheet" href="integrations.css?review=streams-excerpt">
 <link rel="stylesheet" href="motion.css?review=december-sequence">
 <link rel="stylesheet" href="insights.css?review=weekly-report-frost">
 <link rel="stylesheet" href="concepts.css?review=shared-graphite">
@@ -646,7 +646,7 @@ body { background:transparent; }
     <div class="section-signup"><a class="btn btn--primary" data-go="pricing" href="../existence-pricing/pricing-site.html">Try it free</a></div></div>
     <div class="run-walkthrough">
       <div class="run-controls"><div class="run-steps" role="group" aria-label="Trail run walkthrough">
-        <button type="button" aria-controls="aiStage" aria-pressed="true"><strong>Design your day.</strong><span>AI plans the run</span></button>
+        <button type="button" aria-controls="aiStage" aria-pressed="true"><strong>Design your<br>day.</strong><span>AI plans the run</span></button>
         <button type="button" aria-controls="aiStage" aria-pressed="false"><strong>Check in as you<br>live it.</strong><span>Capture the run</span></button>
         <button type="button" aria-controls="aiStage" aria-pressed="false"><strong>Reflect on what you created.</strong><span>AI suggests the next run</span></button>
       </div><button type="button" class="run-playback" aria-controls="aiStage" aria-label="Pause walkthrough" data-paused="false"></button></div>
@@ -708,11 +708,16 @@ body { background:transparent; }
         <div class="integration-visual">
           <div class="integration-demo wearable-demo">
             <ex-grid static></ex-grid>
-            <div class="wearable-sheet">
-              <div id="streamsStage"></div>
-              <div class="wearable-key">
-                <span class="key-heart">Heart rate <small>(bpm)</small></span>
-                <span class="key-hrv">HRV <small>(ms)</small></span>
+            <div class="wearable-sheet" role="img" aria-label="Streams compares two Time Blocks. Heart rate falls and heart rate variability rises between compound lifts and lunch.">
+              <div class="wearable-context"><div><time></time><span class="wearable-energy"></span></div><strong></strong></div>
+              <svg class="wearable-plot" viewBox="0 0 200 48" preserveAspectRatio="none" aria-hidden="true">
+                <rect width="200" height="48" fill="#285a54"/><rect class="workout-band" height="48" fill="#715900"/>
+                <path class="heart-trace"/><path class="hrv-trace"/>
+                <g class="wearable-cursor"><line y2="48"/><circle class="heart-point" r="2.5"/><circle class="hrv-point" r="2.5"/></g>
+              </svg>
+              <div class="wearable-readings">
+                <div><span>Heart rate</span><b class="heart-value"></b> <small>bpm</small></div>
+                <div><span>HRV</span><b class="hrv-value"></b> <small>ms</small></div>
               </div>
             </div>
           </div>
@@ -850,12 +855,12 @@ body { background:transparent; }
   </article>
 </template>
 <script src="assets/feat/v5.js?review=december-sequence"></script>
-<script src="assets/feat/v9.js?review=december-sequence"></script>
+<script src="assets/feat/v9.js?review=streams-excerpt"></script>
 <script src="assets/feat/v10.js?review=december-sequence"></script>
 <script src="motion.js?review=2"></script>
 <script src="insights.js?review=alignment-score-reveal"></script>
-<script src="assets/feat/home-story.js?review=live-shell"></script>
-<script src="concepts.js?review=shared-cta"></script>
+<script src="assets/feat/home-story.js?review=streams-excerpt"></script>
+<script src="concepts.js?review=step-break"></script>
 <script src="integrations.js?review=default-layout"></script>
 </body>
 </html>

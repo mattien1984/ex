@@ -8,7 +8,7 @@
   const links = section.querySelectorAll('[data-go]');
   const steps = [
     {
-      name: 'Design your day.',
+      name: 'Design your<br>day.',
       body: 'Use AI to help build your day around the person you want to be.',
       description: 'The Add Time Block panel places Trail Run — Lands End on Wednesday from 10:45 AM to 12:15 PM, before lunch.'
     },
