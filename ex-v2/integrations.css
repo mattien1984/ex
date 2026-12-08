@@ -105,27 +105,17 @@
 #streams:is([data-background="1"], [data-background="4"]) .integration-demo::before {
   background:rgb(5 8 9 / 24%);
 }
-/* Let the row supply the charcoal. The light falls off before the artwork meets the copy. */
-#streams[data-background="silver-glow"] .integration-demo {
+/* The artwork shares the enclosing row’s charcoal surface. */
+#streams[data-background="charcoal"] .integration-demo {
   --grid-filter:none; --grid-blend:screen; --grid-opacity:.12;
   border:0;
-  background:radial-gradient(ellipse 50% 48% at 50% 57%,
-    rgb(236 236 236 / 39%) 12%, rgb(222 222 222 / 25%) 48%,
-    rgb(216 216 216 / 10%) 73%, transparent 100%);
+  background:transparent;
 }
-#streams[data-background="silver-glow"] .integration-demo::before {content:none;}
-#streams[data-background="silver-glow"] .integration-demo > ex-grid {
+#streams[data-background="charcoal"] .integration-demo::before {content:none;}
+#streams[data-background="charcoal"] .integration-demo > ex-grid {
   mask-image:radial-gradient(ellipse 53% 56% at center, black 60%, transparent 100%);
 }
-#streams[data-background="silver-glow"] .ai-connections {background:transparent;}
-#streams[data-background="silver-glow"] .ai-exchange::before {
-  content:""; position:absolute; inset:-20% -2%; pointer-events:none;
-  background:
-    radial-gradient(ellipse 24% 36% at 24% 32%, rgb(224 224 224 / 14%), transparent),
-    radial-gradient(ellipse 24% 36% at 24% 68%, rgb(224 224 224 / 14%), transparent),
-    radial-gradient(ellipse 29% 49% at 75% 50%, rgb(224 224 224 / 19%), transparent);
-}
-#streams:is([data-background="1"], [data-background="4"], [data-background="silver-glow"]) :is(.calendar-join, .ai-traces) {
+#streams:is([data-background="1"], [data-background="4"], [data-background="charcoal"]) :is(.calendar-join, .ai-traces) {
   stroke:rgb(255 255 255 / 66%);
 }
 
