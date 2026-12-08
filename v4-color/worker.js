@@ -1,4 +1,4 @@
-importScripts('./files.js?v=v4-color-b9a4e3a31c');
+importScripts('./files.js?v=v4-color-546a858283');
 const base=new URL('./',self.location.href);
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
