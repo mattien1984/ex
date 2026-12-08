@@ -105,28 +105,13 @@
 #streams:is([data-background="1"], [data-background="4"]) .integration-demo::before {
   background:rgb(5 8 9 / 24%);
 }
-/* The arc is transparent over the shared charcoal and fades before the copy. */
+/* The artwork shares the enclosing row’s charcoal surface. */
 #streams[data-background="charcoal"] .integration-demo {
   --grid-filter:none; --grid-blend:screen; --grid-opacity:.12;
   border:0;
   background:transparent;
 }
 #streams[data-background="charcoal"] .integration-demo::before {content:none;}
-.integration-arc {display:none;}
-#streams[data-background="charcoal"] .integration-arc {
-  display:block; position:absolute; inset:0; z-index:-1; pointer-events:none;
-  opacity:.574;
-  mask-image:linear-gradient(to right, black 34%, rgb(0 0 0 / 82%) 53%, transparent 96%);
-}
-.integration-arc::before {
-  content:""; position:absolute; inset:0;
-  background:url("assets/card-backgrounds/silver-arc.webp") center / 100% 100% no-repeat;
-}
-.calendar-demo .integration-arc::before {
-  transform:rotate(23deg) scale(1.28,1.12);
-}
-#streams[data-background="charcoal"] .ai-connections .integration-arc {opacity:.315;}
-.ai-connections .integration-arc::before {background-size:100% 148%; background-position:center 58%;}
 #streams[data-background="charcoal"] .integration-demo > ex-grid {
   mask-image:radial-gradient(ellipse 53% 56% at center, black 60%, transparent 100%);
 }
@@ -256,7 +241,7 @@
     --demo-width:clamp(190px,16vw,256px);
     --card-width:calc(var(--demo-width) + clamp(312px,23.504vw,374.4px) + 38px);
     grid-template-columns:minmax(0,clamp(340px,30vw,460px)) minmax(0,var(--card-width));
-    justify-content:center; column-gap:clamp(20px,2vw,32px);
+    justify-content:center; column-gap:calc(clamp(20px,2vw,32px) + 12px);
   }
   #streams .integration-card {grid-template-columns:var(--demo-width) minmax(0,1fr);}
   #streams .integration-copy {padding-inline:18px;}
@@ -267,9 +252,6 @@
   #streams .integration-partners {margin-top:24px;}
 }
 @media (max-width:580px) {
-  #streams[data-background="charcoal"] .integration-arc {
-    mask-image:linear-gradient(to bottom, black 48%, transparent 97%);
-  }
   #streams.integrations {max-width:480px; padding-inline:20px;}
   #streams #integrations-title {font-size:clamp(36px,8.6vw,46px);}
   #streams .integration-card {grid-template-columns:minmax(0,1fr); gap:0; padding:0;}
