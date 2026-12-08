@@ -4,11 +4,11 @@
  const form=document.querySelector('form'), status=form.querySelector('[role=status]'),button=form.querySelector('button');
  const report=(msg)=>{status.textContent=msg;button.disabled=false};
  const init=(async()=>{
-   const list=document.createElement('script');list.src=new URL('files.js?v=v4-color-30188d4e56',base);
+   const list=document.createElement('script');list.src=new URL('files.js?v=v4-color-6895250dfb',base);
    await new Promise((ok,fail)=>{list.onload=ok;list.onerror=fail;document.head.append(list)});
-   await navigator.serviceWorker.register(new URL('worker.js?v=v4-color-30188d4e56',base),{scope:base.pathname});
+   await navigator.serviceWorker.register(new URL('worker.js?v=v4-color-6895250dfb',base),{scope:base.pathname});
    await navigator.serviceWorker.ready;
-   while(navigator.serviceWorker.controller?.scriptURL!==new URL('worker.js?v=v4-color-30188d4e56',base).href)await new Promise(ok=>navigator.serviceWorker.addEventListener('controllerchange',ok,{once:true}));
+   while(navigator.serviceWorker.controller?.scriptURL!==new URL('worker.js?v=v4-color-6895250dfb',base).href)await new Promise(ok=>navigator.serviceWorker.addEventListener('controllerchange',ok,{once:true}));
  })();
  init.catch(()=>report('Could not load the review. Refresh to retry.'));
  async function openPage(raw){
