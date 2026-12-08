@@ -111,13 +111,22 @@
   border:0;
   background:transparent;
 }
-#streams[data-background="charcoal"] .integration-demo::before {
-  content:"";
-  background:url("assets/card-backgrounds/silver-arc.webp") center / 100% 100% no-repeat;
-  opacity:.82;
+#streams[data-background="charcoal"] .integration-demo::before {content:none;}
+.integration-arc {display:none;}
+#streams[data-background="charcoal"] .integration-arc {
+  display:block; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  opacity:.574;
   mask-image:linear-gradient(to right, black 34%, rgb(0 0 0 / 82%) 53%, transparent 96%);
 }
-#streams[data-background="charcoal"] .ai-connections::before {opacity:.45;}
+.integration-arc::before {
+  content:""; position:absolute; inset:0;
+  background:url("assets/card-backgrounds/silver-arc.webp") center / 100% 100% no-repeat;
+}
+.calendar-demo .integration-arc::before {
+  transform:rotate(23deg) scale(1.28,1.12);
+}
+#streams[data-background="charcoal"] .ai-connections .integration-arc {opacity:.315;}
+.ai-connections .integration-arc::before {background-size:100% 148%; background-position:center 58%;}
 #streams[data-background="charcoal"] .integration-demo > ex-grid {
   mask-image:radial-gradient(ellipse 53% 56% at center, black 60%, transparent 100%);
 }
@@ -258,7 +267,7 @@
   #streams .integration-partners {margin-top:24px;}
 }
 @media (max-width:580px) {
-  #streams[data-background="charcoal"] .integration-demo::before {
+  #streams[data-background="charcoal"] .integration-arc {
     mask-image:linear-gradient(to bottom, black 48%, transparent 97%);
   }
   #streams.integrations {max-width:480px; padding-inline:20px;}
