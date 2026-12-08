@@ -714,7 +714,8 @@
     const heart = trace(DAY_HR, .016, 3.7, '.heart-trace');
     const hrv = trace(DAY_HRV, .02, 1.9, '.hrv-trace');
     const cursor = find('.wearable-cursor'), hrPoint = find('.heart-point'), hrvPoint = find('.hrv-point');
-    const time = find('time'), title = find('strong'), energy = find('.wearable-energy');
+    const time = find('time'), title = find('strong'), energy = find('.energy-value');
+    find('.wearable-energy .v5-ic').textContent = IC.energy;
     const hrValue = find('.heart-value'), hrvValue = find('.hrv-value');
     let lastMinute;
     const api = player(root, 10, seconds => {
@@ -734,7 +735,7 @@
       const clock = clockOf(minute);
       time.textContent = clock.t + ' ' + clock.ap;
       title.textContent = block === workout ? 'Compound lifts' : 'Lunch at Sweetgreen';
-      energy.textContent = 'ϟ ' + block.felt;
+      energy.textContent = block.felt;
     }, {loop:true, rest:0});
     whileSeen(root, api, .18);
   };

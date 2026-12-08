@@ -209,7 +209,9 @@
 #streams .wearable-sheet {width:min(76%,242px); background:#101211; color:#fff; text-align:left; font-family:var(--sans,sans-serif);}
 .wearable-context {padding:5px 8px;}
 .wearable-context > div {display:flex; justify-content:space-between; color:#c5cdca; font:10px/1.2 var(--mono);}
-.wearable-context strong {display:block; margin-top:3px; font-size:clamp(12px,6cqw,17px); font-weight:500; line-height:1.2;}
+.wearable-context strong {display:block; margin-top:3px; font-size:clamp(8px,4cqw,11.33px); font-weight:500; line-height:clamp(14.4px,7.2cqw,20.4px);}
+.wearable-energy {display:inline-flex; align-items:center; gap:3px;}
+.wearable-energy .v5-ic {font-size:10px; line-height:1;}
 .wearable-plot {display:block; width:100%; height:clamp(32px,15cqw,46px);}
 .wearable-plot path {fill:none; stroke-width:1.7; vector-effect:non-scaling-stroke; stroke-linejoin:round;}
 .heart-trace {stroke:#b493d0;} .hrv-trace {stroke:#6faebb;}
