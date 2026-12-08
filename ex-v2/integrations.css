@@ -197,7 +197,7 @@
 #streams .integration-visual .integration-demo {
   height:100%; min-height:168px; aspect-ratio:1.55; padding-block:1cqw;
 }
-#streams .integration-demo > :is(.wearable-sheet, .ai-exchange) {scale:1.09;}
+#streams .integration-demo > .ai-exchange {scale:1.09;}
 #streams .calendar-demo {grid-template-columns:minmax(0,1fr); padding-inline:0;}
 #streams .calendar-merge {width:min(78%,250px); justify-self:center;}
 #streams .calendar-sources span {font-size:clamp(10px,4.5cqw,13px); gap:1.3cqw;}
@@ -205,23 +205,23 @@
 #streams .calendar-hour time {font:inherit; white-space:nowrap;}
 #streams .calendar-hour span {font-size:clamp(10px,4.3cqw,13px);}
 #streams .calendar-day-head {letter-spacing:0;}
-#streams .wearable-demo {padding-inline:9cqw;}
-#streams .wearable-sheet {width:100%; background:#101211; color:#fff; text-align:left; font-family:var(--sans,sans-serif);}
-.wearable-context {padding:7px 9px 6px;}
+#streams .wearable-demo {padding-inline:0; grid-template-columns:minmax(0,1fr); place-items:center;}
+#streams .wearable-sheet {width:min(76%,242px); background:#101211; color:#fff; text-align:left; font-family:var(--sans,sans-serif);}
+.wearable-context {padding:5px 8px;}
 .wearable-context > div {display:flex; justify-content:space-between; color:#c5cdca; font:10px/1.2 var(--mono);}
-.wearable-context strong {display:block; margin-top:3px; font-size:clamp(14px,6cqw,18px); font-weight:500; line-height:1.2;}
-.wearable-plot {display:block; width:100%; height:clamp(40px,20cqw,62px);}
+.wearable-context strong {display:block; margin-top:3px; font-size:clamp(12px,6cqw,17px); font-weight:500; line-height:1.2;}
+.wearable-plot {display:block; width:100%; height:clamp(32px,15cqw,46px);}
 .wearable-plot path {fill:none; stroke-width:1.7; vector-effect:non-scaling-stroke; stroke-linejoin:round;}
 .heart-trace {stroke:#b493d0;} .hrv-trace {stroke:#6faebb;}
 .wearable-cursor line {stroke:#fff; stroke-opacity:.72;}
 .heart-point {fill:#b493d0;} .hrv-point {fill:#6faebb;}
 .wearable-cursor circle {stroke:#101211; stroke-width:1;}
-.wearable-readings {display:grid; grid-template-columns:1fr 1fr; padding:6px 9px; font-variant-numeric:tabular-nums;}
+.wearable-readings {display:grid; grid-template-columns:1fr 1fr; padding:5px 8px; line-height:1; font-variant-numeric:tabular-nums;}
 .wearable-readings > div + div {border-left:1px solid #ffffff21; padding-left:9px;}
 .wearable-readings span {display:block; color:#c7cfcb; font-size:11px; line-height:1.2;}
 .wearable-readings span::before {content:""; display:inline-block; vertical-align:middle; width:7px; height:2px; margin-right:4px; background:#b493d0;}
 .wearable-readings > div + div span::before {background:#6faebb;}
-.wearable-readings b {font-weight:500; font-size:18px; line-height:1.2;}
+.wearable-readings b {font-weight:500; font-size:16px; line-height:1.2;}
 .wearable-readings small {color:#aab3af; font-size:10px;}
 #streams .calendar-join {height:7cqw;}
 #streams .calendar-day-head {height:8cqw;}
