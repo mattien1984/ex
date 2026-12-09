@@ -4,11 +4,11 @@
  const form=document.querySelector('form'), status=form.querySelector('[role=status]'),button=form.querySelector('button');
  const report=(msg)=>{status.textContent=msg;button.disabled=false};
  const init=(async()=>{
-   const list=document.createElement('script');list.src=new URL('files.js?v=v4-color-30188d4e56',base);
+   const list=document.createElement('script');list.src=new URL('files.js?v=v4-color-81f04438f6',base);
    await new Promise((ok,fail)=>{list.onload=ok;list.onerror=fail;document.head.append(list)});
-   await navigator.serviceWorker.register(new URL('worker.js?v=v4-color-30188d4e56',base),{scope:base.pathname});
+   await navigator.serviceWorker.register(new URL('worker.js?v=v4-color-81f04438f6',base),{scope:base.pathname});
    await navigator.serviceWorker.ready;
-   while(navigator.serviceWorker.controller?.scriptURL!==new URL('worker.js?v=v4-color-30188d4e56',base).href)await new Promise(ok=>navigator.serviceWorker.addEventListener('controllerchange',ok,{once:true}));
+   while(navigator.serviceWorker.controller?.scriptURL!==new URL('worker.js?v=v4-color-81f04438f6',base).href)await new Promise(ok=>navigator.serviceWorker.addEventListener('controllerchange',ok,{once:true}));
  })();
  init.catch(()=>report('Could not load the review. Refresh to retry.'));
  async function openPage(raw){
@@ -29,7 +29,7 @@
    });
    navigator.serviceWorker.controller.postMessage({type:'unlock',raw},[channel.port2]);
    await linked;
-   const script=document.createElement('script');script.src=new URL('session.js?v=2',base);
+   const script=document.createElement('script');script.src=new URL('session.js?v=v4-color-81f04438f6',base);
    const html=new TextDecoder().decode(plain).replace(/<head\b[^>]*>/i,match=>match+script.outerHTML);
    document.open();document.write(html);document.close();
  }
