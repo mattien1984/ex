@@ -6,11 +6,11 @@
  const report=(msg)=>{status.textContent=msg;button.disabled=false};
  const init=(async()=>{
    if(embedded)return;
-   const list=document.createElement('script');list.src=new URL('files.js?v=v3-6a04f52b84',base);
+   const list=document.createElement('script');list.src=new URL('files.js?v=v3-419c53a464',base);
    await new Promise((ok,fail)=>{list.onload=ok;list.onerror=fail;document.head.append(list)});
-   await navigator.serviceWorker.register(new URL('worker.js?v=v3-6a04f52b84',base),{scope:base.pathname});
+   await navigator.serviceWorker.register(new URL('worker.js?v=v3-419c53a464',base),{scope:base.pathname});
    await navigator.serviceWorker.ready;
-   while(navigator.serviceWorker.controller?.scriptURL!==new URL('worker.js?v=v3-6a04f52b84',base).href)await new Promise(ok=>navigator.serviceWorker.addEventListener('controllerchange',ok,{once:true}));
+   while(navigator.serviceWorker.controller?.scriptURL!==new URL('worker.js?v=v3-419c53a464',base).href)await new Promise(ok=>navigator.serviceWorker.addEventListener('controllerchange',ok,{once:true}));
  })();
  init.catch(()=>report('Could not load the review. Refresh to retry.'));
  async function openPage(raw){
@@ -40,7 +40,7 @@
    });
    navigator.serviceWorker.controller.postMessage({type:'unlock',raw},[channel.port2]);
    await linked;
-   const script=document.createElement('script');script.src=new URL('session.js?v=v3-6a04f52b84',base);
+   const script=document.createElement('script');script.src=new URL('session.js?v=v3-419c53a464',base);
    const html=new TextDecoder().decode(plain).replace(/<head\b[^>]*>/i,match=>match+script.outerHTML);
    document.open();document.write(html);document.close();
  }
